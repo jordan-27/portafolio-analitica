@@ -1,0 +1,42 @@
+{
+  "notebook": "05_raster_parte2_malla",
+  "fecha": "2026-10-13",
+  "crs": "EPSG:9377",
+  "tamano_celda_m": 25,
+  "malla_calculo": {
+    "oeste": 4705575,
+    "sur": 2238625,
+    "este": 4720750,
+    "norte": 2256275,
+    "columnas": 607,
+    "filas": 706,
+    "transform_affine": [
+      25.0,
+      0.0,
+      4705575.0,
+      0.0,
+      -25.0,
+      2256275.0
+    ]
+  },
+  "ventana_analisis": {
+    "oeste": 4708800,
+    "sur": 2241075,
+    "este": 4720750,
+    "norte": 2256275,
+    "columnas": 478,
+    "filas": 608,
+    "desplazamiento_columnas": 129,
+    "desplazamiento_filas": 0
+  },
+  "vias_principales": {
+    "clasificac": "Urbano",
+    "estado": "Existente",
+    "jerarquiza": [
+      "Vía arteria",
+      "Vía colectora",
+      "Autopista urbana o vía de travesía"
+    ],
+    "segmentos": 399
+  }
+}

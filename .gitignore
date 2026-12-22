@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+
+# Compilación de LaTeX
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Registro original de MEData: 31 MB y datos sociodemográficos de las víctimas.
+# Se descarga de la fuente oficial (ver README del proyecto).
+seguridad/hurto-motos-medellin/datos_originales/hurto_de_moto.csv
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/

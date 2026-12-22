@@ -1,0 +1,81 @@
+%%
+% Plantilla original: Alfonso Garza (2020).
+% Adaptada para el artículo «Patrones espacio-temporales del hurto de motocicletas en Medellín».
+%%
+
+\ProvidesPackage{preambulo}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% COLOR
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{xcolor}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% FONT TYPE
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\renewcommand{\familydefault}{\rmdefault}
+\usepackage{charter}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% FORMAT
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage[justification=justified,singlelinecheck=false,labelfont=bf,labelsep=period,format=plain]{caption}
+\usepackage{enumitem}
+    \setlist[itemize,1]{label=$\bullet$}
+    \setlist[itemize,2]{label=$\circ$}
+    \setlist{nosep}
+\usepackage{etoolbox}
+\usepackage[bottom=2.0cm,top=2.0cm,left=2.0cm,right=2.0cm]{geometry}
+\setlength{\columnsep}{30pt}
+\usepackage{graphicx}
+\usepackage{indentfirst}
+\usepackage{mathtools}
+\usepackage{subfiles}
+\usepackage[compact]{titlesec}
+\titlelabel{\thetitle.\quad}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% LANGUAGE AND CHARACTERS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english,spanish,es-tabla]{babel}   % es-tabla: «Tabla» en lugar de «Cuadro»
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% FIGURAS Y TABLAS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\graphicspath{{figuras/}}
+% Línea «Fuente:» debajo de tablas y figuras
+\newcommand{\fuente}[1]{\par\vspace{3pt}{\footnotesize\textit{Fuente:} #1}}
+% Menos espacio alrededor de las tablas
+\setlength{\tabcolsep}{4pt}
+% Permite más flotantes por página (hay muchas figuras)
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\dbltopfraction}{0.9}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+\renewcommand{\dblfloatpagefraction}{0.8}
+\setcounter{topnumber}{3}
+\setcounter{dbltopnumber}{2}
+\setcounter{totalnumber}{4}
+
+%------------------------------------------------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0mm}
+\renewcommand{\footrulewidth}{0mm}
+%------------------------------------------------
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% DOCUMENT PROPERTIES (sin tildes)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[pdftex]{hyperref}
+\AtBeginDocument{\hypersetup{
+            pdftitle={Patrones espacio-temporales del hurto de motocicletas en Medellin},
+            pdfauthor={Castiblanco, Jordan},
+            pdfsubject={Analisis geoespacial},
+            pdfkeywords={hurto de motocicletas, Medellin, MAUP, GWR},
+            bookmarksnumbered,
+            hidelinks}}

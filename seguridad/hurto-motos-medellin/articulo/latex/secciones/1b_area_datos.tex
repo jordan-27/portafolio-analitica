@@ -1,0 +1,102 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Área de estudio y datos}
+\label{sec:area-datos}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%------------------------------------------------
+\subsection{Área de estudio}
+\label{subsec:area}
+%------------------------------------------------
+
+\noindent El área de estudio corresponde a la cabecera municipal de Medellín, es decir, a las 16 comunas urbanas del municipio; los corregimientos quedan por fuera del análisis. Dentro de esas comunas se ubican 269 barrios, que suman cerca de 100,6~km\textsuperscript{2} \cite{geomedellin}. La ciudad ocupa el fondo y las laderas del Valle de Aburrá y la atraviesa de sur a norte el río Medellín. En el fondo del valle, junto al río, se ubican comunas como La Candelaria, Castilla, Guayabal y Laureles Estadio. Hacia las montañas que rodean el valle suben las comunas de ladera: Popular, Santa Cruz, Manrique, Villa Hermosa y Buenos Aires al oriente, y San Javier, Robledo y Doce de Octubre al occidente.
+
+Esta configuración puede condicionar la ocurrencia del hurto por dos vías. La primera es la red vial: las vías principales se concentran en el fondo del valle y en los corredores que suben hacia las laderas. La segunda es la actividad urbana: la comuna La Candelaria, en el centro, reúne comercio y un alto flujo de personas y de motocicletas, mientras que las comunas de ladera son en su mayoría residenciales. El estudio no mide la altitud, la pendiente ni el flujo de personas; la diferencia entre valle y ladera se usa solo como descripción geográfica para interpretar los resultados. La única característica del territorio medida directamente es la distancia a las vías principales, descrita en la sección~\ref{subsubsec:raster}.
+
+%------------------------------------------------
+\subsection{Datos y variables}
+\label{subsec:datos}
+%------------------------------------------------
+
+%................................................
+\subsubsection{Registro de hurtos de motocicleta}
+\label{subsubsec:registro}
+%................................................
+
+\noindent La base de hurtos de motocicleta publicada en MEData \cite{medata} contiene 86.410 registros y 36 variables, entre ellas la fecha, la modalidad y las coordenadas del hecho. No todos los registros son útiles para un análisis espacial, por lo que se aplicaron filtros sucesivos (Tabla~\ref{tab:depuracion}).
+
+\begin{table}[ht!]
+\centering
+\caption{Depuración del registro de hurtos.}
+\label{tab:depuracion}
+\small
+\begin{tabular}{lrr}
+    \toprule
+    \textbf{Etapa} & \textbf{Registros} & \textbf{\%} \\
+    \midrule
+    Registros de la base & 86.410 & 100 \\
+    Con coordenada interpretable & 68.963 & 79,81 \\
+    Dentro del rectángulo de Medellín & 68.591 & 79,38 \\
+    Dentro de una comuna urbana & 66.519 & 76,98 \\
+    Ventana 2014--2022 & 40.511 & 60,9* \\
+    \bottomrule
+\end{tabular}
+\fuente{Elaboración propia a partir de \cite{medata}. *Porcentaje respecto de los 66.519 hurtos dentro de comunas urbanas; los demás, respecto del total de la base.}
+\end{table}
+
+Se descartaron 17.447 registros sin coordenada y una coordenada duplicada que cae fuera de la ciudad. Se optó por la ventana 2014--2022 porque es el único periodo con registro completo de coordenadas. Entre 2003 y 2013 la cobertura es parcial: entre 1.583 y 3.548 hurtos por año tienen coordenada, frente a 3.748 a 5.298 entre 2014 y 2022. En 2023 ningún registro la tiene. Esa diferencia refleja un cambio en la forma de registrar y no necesariamente en el delito, de modo que incluir todos los años mezclaría ambos efectos; en otras palabras, la caída anterior a 2014 corresponde al registro y no necesariamente al delito. El costo de esta decisión es la pérdida de 26.008 hurtos con coordenada anteriores a 2014.
+
+La muestra de análisis queda en 40.511 hurtos (Fig.~\ref{fig:puntos}), de los cuales 27.161 (67,0\,\%) corresponden a halado y 12.237 (30,2\,\%) a atraco. Las demás modalidades no superan el 3\,\%. Por esta razón, el análisis por modalidad se limita a comparar el halado con el resto. Todos los registros se proyectaron al sistema de coordenadas EPSG:9377 (MAGNA-SIRGAS Origen Nacional), que trabaja en metros y permite medir distancias y áreas. Se verificó que el 100\,\% de los puntos cae dentro de las comunas urbanas.
+
+\begin{figure*}[t!]
+    \centering
+    \includegraphics[width=0.85\textwidth]{08_fig_mapa_puntos_hurtos}
+    \caption{Hurtos de motocicleta en la cabecera municipal de Medellín, 2014--2022: todos los hurtos y halado.}
+    \label{fig:puntos}
+    \fuente{Elaboración propia a partir de \cite{medata} y \cite{geomedellin}.}
+\end{figure*}
+
+%................................................
+\subsubsection{Capas cartográficas y capa ráster de distancia a vías}
+\label{subsubsec:raster}
+%................................................
+
+\noindent Las unidades de agregación son los barrios y las comunas de la cartografía oficial de GeoMedellín \cite{geomedellin}. Para la red vial se tomaron del Plan de Ordenamiento Territorial de 2014 las vías urbanas existentes clasificadas como arterias, colectoras y autopistas urbanas, en total 399 segmentos.
+
+Con estas vías se construyó una capa ráster de distancia. La ciudad se cubrió con una malla de celdas de 25~m, menor que una cuadra típica, y cada celda guarda la distancia en metros a la vía principal más cercana. Las 160.903 celdas urbanas tienen una distancia mediana de 71~m; el 62,3\,\% está a menos de 100~m de una vía principal y el 82,9\,\% a menos de 200~m. La red es densa. Por eso no basta con observar que un hurto ocurrió cerca de una vía: la distancia de los hurtos debe compararse con la de toda la ciudad (Fig.~\ref{fig:raster}).
+
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=\linewidth]{07_fig_mapa_distancia_vias}
+    \caption{Distancia a vías principales en la cabecera municipal de Medellín (celdas de 25~m).}
+    \label{fig:raster}
+    \fuente{Elaboración propia a partir de \cite{geomedellin}.}
+\end{figure}
+
+%................................................
+\subsubsection{Variables}
+\label{subsubsec:variables}
+%................................................
+
+\noindent Para cada barrio y cada comuna se calcularon el número de hurtos (total y halado), el área y la tasa de hurtos por kilómetro cuadrado. También se calculó la distancia media a vías principales, como el promedio de las celdas de 25~m cuyo centro cae dentro de la unidad. Se trabaja con la tasa por área y no con el conteo bruto, dado que las unidades tienen tamaños muy distintos y no se dispone de datos de población ni de parque automotor por barrio. La Tabla~\ref{tab:variables} resume las variables y el uso de cada una.
+
+\begin{table*}[t!]
+\centering
+\caption{Variables del estudio.}
+\label{tab:variables}
+\small
+\begin{tabular}{lll}
+    \toprule
+    \textbf{Variable} & \textbf{Descripción} & \textbf{Uso} \\
+    \midrule
+    Hurtos & Número de hurtos por barrio o comuna, 2014--2022 & Respuesta del modelo binomial negativo \\
+    Halado & Número de hurtos en modalidad de halado & Modelos por modalidad \\
+    Área & Extensión de la unidad en km\textsuperscript{2} & Compensación (\textit{offset}) y cálculo de la tasa \\
+    Tasa & Hurtos por km\textsuperscript{2} & Moran, LISA y k-means \\
+    log(tasa + 1) & Logaritmo de la tasa & Respuesta del SAR y de la GWR \\
+    Distancia media & Distancia media a vías principales, en unidades de 100~m & Variable explicativa \\
+    \% halado & Proporción de hurtos en modalidad de halado & k-means \\
+    Año & Año del hurto & Análisis temporal \\
+    \bottomrule
+\end{tabular}
+\fuente{Elaboración propia.}
+\end{table*}

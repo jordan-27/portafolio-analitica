@@ -1,0 +1,55 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Discusión}
+\label{sec:discusion}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%------------------------------------------------
+\subsection{Concentración del hurto y efecto de la escala}
+\label{subsec:dis-escala}
+%------------------------------------------------
+
+\noindent Las técnicas de puntos (KDE, centrografía y funciones G y F) y las de áreas (Moran y LISA) llegan a la misma conclusión: el hurto de motocicletas en Medellín no se reparte al azar. Se concentra en una franja al oriente del río, con un foco secundario en el noroccidente. Que cinco técnicas con supuestos distintos coincidan da solidez al resultado.
+
+La lectura cambia con la escala de agregación. La misma tasa que forma manchas claras por barrio (Moran de 0,631) no muestra ningún patrón por comuna ($-0{,}035$). Lo mismo sucede con la distancia a vías: el modelo la detecta por barrio y no por comuna. Hay dos razones: al promediar una comuna completa, los barrios críticos se mezclan con los tranquilos y el foco se diluye; y con 16 comunas hay poca información para estimar una relación.
+
+El caso más claro es el foco de mayor densidad de la ciudad, en el barrio Manrique Central No.~1. Está en el límite entre las comunas Aranjuez y Manrique, y queda partido entre las dos: en el escalafón por comuna, Manrique no aparece entre las cinco primeras. El orden de las comunas también cambia según se cuenten hurtos o se calcule la tasa (Tabla~\ref{tab:top5}). Como buena parte de la información oficial se reporta por comuna, estos resultados indican que esa escala puede ocultar los lugares donde el hurto realmente se concentra.
+
+%------------------------------------------------
+\subsection{Asociación con las vías principales}
+\label{subsec:dis-vias}
+%------------------------------------------------
+
+\noindent A escala de barrio, la cercanía a una vía principal se asocia con una tasa de hurto mayor. La comparación se hizo contra la distancia de toda la ciudad y no contra cero, lo cual es necesario en una red vial densa, donde la mitad del área urbana está a menos de 71~m de una vía principal. La relación se mantiene al retirar los polígonos institucionales y con distintos modelos: $-29$\,\% por cada 100~m en el binomial negativo, entre $-23$\,\% y $-26$\,\% en el efecto directo del SAR y $-31$\,\% en la regresión global.
+
+El objetivo complementario se responde solo en parte. La cercanía a vías se asocia con más hurtos, pero no de forma especial en el halado. En esta modalidad la reducción es del 25\,\% y su intervalo se superpone con el del total. Además, el halado ocurre en promedio más lejos de las vías que el resto de modalidades (mediana de 50~m frente a 25~m), de modo que la facilidad de huida asociada a una vía principal no distingue a esta modalidad.
+
+El pseudo $R^2$ del modelo principal (0,017) y el $R^2$ de la regresión global (0,15) muestran que la distancia explica una parte pequeña de las diferencias entre barrios. Faltan variables con patrón espacial propio, como la actividad comercial, el flujo de personas o el número de motocicletas. Por eso los resultados se leen como asociación y no como causa.
+
+%------------------------------------------------
+\subsection{Dependencia y heterogeneidad espacial}
+\label{subsec:dis-modelos}
+%------------------------------------------------
+
+\noindent El diagnóstico de residuos mostró que el modelo binomial negativo capta la dirección de la relación, pero no la cantidad de hurtos por zona: subestima en el centro y el nororiente (La Candelaria y Aranjuez) y sobreestima en el sur (El Poblado). Los residuos de barrios vecinos se parecen (Moran de 0,557). Agregar una covariable construida a partir de la geografía, como la distancia a vías, no basta para absorber la estructura espacial del fenómeno. El diagnóstico apunta a dos problemas distintos, cada uno con su propio tratamiento.
+
+En cuanto a la dependencia, la estimación del SAR por máxima verosimilitud captó la dependencia ($\rho = 0{,}82$) y dejó los residuos sin autocorrelación (Moran de $-0{,}026$). Su efecto directo ($-23$\,\%) es cercano al del modelo binomial negativo, de modo que la conclusión sobre las vías se mantiene al controlar la dependencia. El efecto total ($-68$\,\%) debe leerse con cautela: representa un escenario en que todos los barrios de la ciudad se alejan 100~m de las vías al mismo tiempo, y su magnitud depende en gran medida del valor de $\rho$. La estimación en dos etapas no detectó dependencia, por la debilidad del instrumento, lo que muestra que la elección del estimador puede cambiar la conclusión sobre $\rho$.
+
+En cuanto a la heterogeneidad, la GWR mostró que el $-29$\,\% es un promedio de efectos locales muy distintos, y su ajuste fue mucho mejor que el de la regresión global (AICc de 508 frente a 738). En el centro y el fondo del valle, alejarse 100~m de una vía reduce la tasa hasta en un 75\,\%; en la ladera la reducción ronda el 25\,\%, y en el norte y el noroccidente no se detecta ningún efecto. El efecto local es negativo en todos los barrios donde resulta significativo; no hay zonas donde la relación se invierta.
+
+La GWR redujo la autocorrelación de los residuos (0,224), pero no la eliminó, como sí ocurrió con el SAR. Ambos modelos responden a problemas distintos y se complementan: el SAR recoge que los barrios vecinos se parecen (dependencia) y la GWR, que la relación cambia según la zona (heterogeneidad). Las comparaciones entre estos modelos y el binomial negativo son aproximadas, porque el primero modela el conteo con compensación por área, mientras que el SAR y la GWR modelan el logaritmo de la tasa.
+
+%------------------------------------------------
+\subsection{Cambio temporal}
+\label{subsec:dis-temporal}
+%------------------------------------------------
+
+\noindent El total anual de hurtos varía sin tendencia clara entre 2014 y 2022, pero cambian el dónde y el cómo. El foco se desplaza del centro (La Candelaria) hacia la ladera nororiental (Aranjuez, Buenos Aires, Santa Cruz y Doce de Octubre). Este desplazamiento explica que el centro de los hurtos se corra hacia el norte y que su dispersión aumente: dos técnicas distintas, la centrografía y el LISA por periodo, describen el mismo proceso. El agrupamiento conserva su intensidad (Moran cercano a 0,6 en los tres periodos): los focos no desaparecen, cambian de lugar. En cuanto a la modalidad, el halado pasa de cerca de la mitad de los hurtos a más de cuatro de cada cinco. No es posible establecer si este cambio es real o responde a un cambio en la forma de clasificar la modalidad en el registro.
+
+La relación entre el análisis temporal y la GWR merece atención. Los barrios del norte hacia donde se movió el foco, en Doce de Octubre y Santa Cruz, son justamente aquellos donde la GWR no detecta efecto de la distancia a vías. El crecimiento reciente del hurto en esas zonas se asociaría con factores distintos a la cercanía de una vía principal, lo que refuerza la necesidad de incorporar otras variables del entorno.
+
+%------------------------------------------------
+\subsection{Limitaciones}
+\label{subsec:dis-limitaciones}
+%------------------------------------------------
+
+\noindent Los resultados deben leerse a la luz de algunas limitaciones. Los datos corresponden a delitos denunciados, por lo que puede existir subregistro, y este puede variar entre zonas. La tasa por área no equivale al riesgo por motocicleta: sin información sobre las motocicletas que circulan o se estacionan, una densidad alta, como la de La Candelaria, puede reflejar mayor exposición y no mayor riesgo. Además, la restricción a la ventana 2014--2022 deja por fuera 26.008 hurtos con coordenada. Se reconocen también otras limitaciones de orden metodológico: la malla vial corresponde a 2014, no se corrigió el efecto de borde en el KDE, la aleatoriedad espacial completa es una referencia poco realista, el LISA no tiene corrección por comparaciones múltiples, se usó una sola definición de vecindad, en la GWR cada barrio se representa por su centroide, y el SAR y la GWR trabajan con la tasa transformada y no con el conteo.

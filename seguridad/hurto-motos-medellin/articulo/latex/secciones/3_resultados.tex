@@ -1,0 +1,379 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Resultados}
+\label{sec:resultados}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%------------------------------------------------
+\subsection{Distribución espacial de los hurtos}
+\label{subsec:res-espacial}
+%------------------------------------------------
+
+\noindent Los 40.511 hurtos se concentran en el centro y al oriente del río (Fig.~\ref{fig:puntos}). La Tabla~\ref{tab:top5} ordena las cinco comunas con más hurtos según dos criterios. Por número de hurtos, La Candelaria encabeza la lista y Robledo ocupa el segundo lugar. Al dividir por el área, Robledo sale del grupo, por ser la comuna más extensa (9,5~km\textsuperscript{2}), y entra Doce de Octubre. El orden de las comunas depende entonces de cómo se agreguen los datos.
+
+\begin{table}[ht!]
+\centering
+\caption{Cinco comunas con más hurtos, por conteo y por tasa.}
+\label{tab:top5}
+\footnotesize
+\begin{tabular}{clrlr}
+    \toprule
+    \textbf{Puesto} & \textbf{Por conteo} & \textbf{Hurtos (\%)} & \textbf{Por tasa} & \textbf{Hurtos/km\textsuperscript{2}} \\
+    \midrule
+    1 & La Candelaria & 6.549 (16,2) & La Candelaria & 890 \\
+    2 & Robledo & 4.054 (10,0) & Aranjuez & 795 \\
+    3 & Aranjuez & 3.881 (9,6) & Castilla & 598 \\
+    4 & Castilla & 3.628 (9,0) & Buenos Aires & 588 \\
+    5 & Buenos Aires & 3.558 (8,8) & Doce de Octubre & 478 \\
+    \bottomrule
+\end{tabular}
+\fuente{Elaboración propia.}
+\end{table}
+
+La distribución de las coordenadas confirma esta asimetría (Fig.~\ref{fig:dispersion}). De sur a norte, al sur, en la comuna El Poblado, se registran muy pocos hurtos. De occidente a oriente, una cola larga hacia el occidente desplaza la media, de modo que la mediana queda 365~m al oriente de ella.
+
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=\linewidth]{08_fig_dispersion_histogramas}
+    \caption{Dispersión de los hurtos e histogramas por eje.}
+    \label{fig:dispersion}
+    \fuente{Elaboración propia.}
+\end{figure}
+
+La Fig.~\ref{fig:kde-anchos} compara los tres anchos de banda del KDE: con 100~m la superficie es ruidosa y con 500~m los focos se funden. Con 250~m se observa una franja de alta densidad al oriente del río (Fig.~\ref{fig:kde}). Esta franja va desde la comuna La Candelaria hacia el norte por Aranjuez y Manrique, y hacia el suroriente por Buenos Aires y Villa Hermosa. El 29,4\,\% de los hurtos ocurre en el 10\,\% más denso del área urbana, y la mitad de los hurtos en el 22,1\,\%. Los cinco focos de mayor densidad están en:
+\begin{enumerate}
+    \item la comuna Aranjuez, barrio Manrique Central No.~1, con 1.920 hurtos/km\textsuperscript{2}, en el límite con la comuna Manrique;
+    \item la comuna La Candelaria, barrio Los Ángeles, con 1.714;
+    \item la comuna Buenos Aires, barrio Buenos Aires, con 1.343;
+    \item la comuna La Candelaria, barrio El Chagualo, con 1.133;
+    \item la comuna Robledo, barrio Altamira, con 1.005.
+\end{enumerate}
+
+La densidad más baja corresponde a la comuna El Poblado, con 60 hurtos/km\textsuperscript{2}, frente a un promedio urbano de 403. El halado presenta los mismos focos, pero su peso cambia con el lugar: representa el 87,6\,\% de los hurtos en San Javier y el 86,0\,\% en Doce de Octubre, frente al 53,5\,\% en La Candelaria y el 51,7\,\% en El Poblado.
+
+\begin{figure*}[t!]
+    \centering
+    \includegraphics[width=0.95\textwidth]{08_fig_kde_anchos}
+    \caption{Densidad de kernel con anchos de banda de 100, 250 y 500~m.}
+    \label{fig:kde-anchos}
+    \fuente{Elaboración propia.}
+\end{figure*}
+
+\begin{figure*}[t!]
+    \centering
+    \includegraphics[width=0.85\textwidth]{08_fig_kde_todos_halado}
+    \caption{Densidad de kernel ($h = 250$~m): todos los hurtos y halado.}
+    \label{fig:kde}
+    \fuente{Elaboración propia.}
+\end{figure*}
+
+La centrografía apunta en la misma dirección (Fig.~\ref{fig:centrografia}). El centro medio de los hurtos está 1.205~m al norte del centro de la ciudad, en la comuna La Candelaria. Su distancia estándar es de 3.562~m, un 17,7\,\% menor que la de la ciudad (4.330~m), lo que indica que los hurtos están más concentrados que si se repartieran de manera uniforme. El halado está más disperso que el resto de modalidades: su distancia estándar es de 3.691~m, frente a 3.272~m del resto.
+
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=\linewidth]{08_fig_centrografia}
+    \caption{Centro medio y distancia estándar: ciudad, halado y resto de modalidades.}
+    \label{fig:centrografia}
+    \fuente{Elaboración propia.}
+\end{figure}
+
+Las funciones G y F se salen de la envolvente de las simulaciones (Fig.~\ref{fig:gf}). En la función G, el 17,0\,\% de los hurtos tiene otro a menos de 50~m, frente a un 5,5--9,8\,\% esperado bajo aleatoriedad, y la curva se mantiene por encima de la envolvente hasta cerca de 250~m. En la función F, solo el 87,6\,\% de los lugares de la ciudad tiene un hurto a menos de 500~m, cuando bajo aleatoriedad lo tendría el 99,2--100\,\%; es decir, uno de cada ocho lugares queda sin hurtos a esa distancia. El halado muestra el mismo comportamiento. Las tres técnicas coinciden en que el hurto no se distribuye al azar: está agrupado.
+
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=\linewidth]{08_fig_funciones_g_f}
+    \caption{Funciones G y F observadas frente a 199 simulaciones de aleatoriedad espacial completa.}
+    \label{fig:gf}
+    \fuente{Elaboración propia.}
+\end{figure}
+
+%------------------------------------------------
+\subsection{Autocorrelación espacial y efecto de la escala}
+\label{subsec:res-escala}
+%------------------------------------------------
+
+\noindent Con la matriz \textit{Queen}, cada barrio tiene entre 2 y 11 vecinos (mediana de 6) y ninguno queda aislado (Fig.~\ref{fig:vecindad}). El índice de Moran de la tasa por barrio es de 0,631 ($p = 0{,}001$), lo que indica que los barrios con tasas altas tienden a estar junto a otros con tasas altas (Fig.~\ref{fig:moran}). Con la misma tasa agregada por comuna, el índice es de $-0{,}035$ ($p = 0{,}373$) y no se distingue del azar (Tabla~\ref{tab:moran}). El agrupamiento se observa por barrio y desaparece por comuna.
+
+\begin{table}[ht!]
+\centering
+\caption{Índice de Moran por escala de agregación.}
+\label{tab:moran}
+\small
+\begin{tabular}{llrr}
+    \toprule
+    \textbf{Variable} & \textbf{Unidades} & \textbf{I de Moran} & \textbf{$p$} \\
+    \midrule
+    Tasa de hurtos & 269 barrios & 0,631 & 0,001 \\
+    Tasa de hurtos & 16 comunas & $-0{,}035$ & 0,373 \\
+    \bottomrule
+\end{tabular}
+\fuente{Elaboración propia.}
+\end{table}
+
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=\linewidth]{10_fig_vecindad_queen}
+    \caption{Vecindad tipo reina entre barrios (ejemplo: Manrique Central No.~1 y sus siete vecinos).}
+    \label{fig:vecindad}
+    \fuente{Elaboración propia.}
+\end{figure}
+
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=\linewidth]{10_fig_moran_barrio}
+    \caption{Distribución de referencia (999 permutaciones) y gráfico de dispersión de Moran de la tasa por barrio.}
+    \label{fig:moran}
+    \fuente{Elaboración propia.}
+\end{figure}
+
+El LISA identifica 39 barrios foco (HH), que reúnen 12.628 hurtos (31,2\,\%) en cerca del 12,5\,\% del área urbana (Fig.~\ref{fig:lisa}). Forman una mancha continua al oriente del río, distribuida así: La Candelaria 12 barrios, Aranjuez 8, Buenos Aires 7, Villa Hermosa 4 y Manrique 4. Hay un foco aparte en el noroccidente, con 3 barrios en Robledo y 1 en Doce de Octubre. Los 41 barrios LL suman solo el 5,2\,\% de los hurtos; 20 de ellos están en El Poblado. Hay además 4 barrios LH, ningún barrio HL y 185 barrios no significativos.
+
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=\linewidth]{10_fig_lisa_barrio}
+    \caption{Agrupamientos LISA de la tasa por barrio ($p < 0{,}05$).}
+    \label{fig:lisa}
+    \fuente{Elaboración propia.}
+\end{figure}
+
+El k-means con $k = 4$ obtuvo el mayor coeficiente de silueta, 0,389 (Fig.~\ref{fig:codo}), y separa cuatro tipos de barrio (Fig.~\ref{fig:kmeans}):
+\begin{enumerate}
+    \item \textbf{Focos cercanos a vías:} 44 barrios, con 1.039 hurtos/km\textsuperscript{2} y una distancia media de 66~m. Reúnen el 35,8\,\% de los hurtos.
+    \item \textbf{Barrios residenciales dominados por el halado:} 126 barrios, con 389 hurtos/km\textsuperscript{2} y 80\,\% de halado.
+    \item \textbf{Barrios donde predomina el atraco:} 60 barrios, con 40\,\% de halado. Incluyen El Poblado y el corredor del río.
+    \item \textbf{Barrios de ladera alejados de las vías:} 39 barrios, con una distancia media de 331~m, 203 hurtos/km\textsuperscript{2} y 81\,\% de halado.
+\end{enumerate}
+
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=\linewidth]{10_fig_kmeans_codo_silhouette}
+    \caption{Método del codo y coeficiente de silueta ($k = 2$ a 8).}
+    \label{fig:codo}
+    \fuente{Elaboración propia.}
+\end{figure}
+
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=\linewidth]{10_fig_kmeans_mapa}
+    \caption{Tipos de barrio según k-means ($k = 4$).}
+    \label{fig:kmeans}
+    \fuente{Elaboración propia.}
+\end{figure}
+
+%------------------------------------------------
+\subsection{Asociación con la distancia a vías principales}
+\label{subsec:res-vias}
+%------------------------------------------------
+
+\noindent Los hurtos ocurren más cerca de las vías que un punto cualquiera de la ciudad (Fig.~\ref{fig:ecdf}). La distancia mediana es de 35~m para los hurtos y de 71~m para las celdas urbanas. El 77,2\,\% de los hurtos está a menos de 100~m de una vía principal, frente al 62,3\,\% de la ciudad (D de Kolmogórov-Smirnov = 0,187). Contra lo esperado, el halado está menos cerca de las vías que el resto de modalidades: su mediana es de 50~m, frente a 25~m del resto (D = 0,127 y 0,308, respectivamente). La Fig.~\ref{fig:mapas-barrio} muestra por barrio la distancia media y la tasa: los barrios con menor distancia coinciden en buena parte con los de tasa más alta.
+
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=\linewidth]{09_fig_distancia_hurtos_vs_ciudad}
+    \caption{Distribución acumulada de la distancia a vías: ciudad, todos los hurtos, halado y resto.}
+    \label{fig:ecdf}
+    \fuente{Elaboración propia.}
+\end{figure}
+
+\begin{figure*}[t!]
+    \centering
+    \includegraphics[width=0.85\textwidth]{09_fig_mapas_barrio_distancia_tasa}
+    \caption{Distancia media a vías y tasa de hurtos por barrio (quintiles).}
+    \label{fig:mapas-barrio}
+    \fuente{Elaboración propia.}
+\end{figure*}
+
+Los conteos por barrio presentan una varianza 117 veces mayor que la media (Fig.~\ref{fig:histograma}). El modelo de Poisson no reproduce esa forma, mientras que la binomial negativa sí. En el modelo principal, el AIC baja de 23.765 con Poisson a 3.130 con binomial negativa, y el parámetro de dispersión ($\alpha = 0{,}565$, $p < 0{,}001$) confirma la elección.
+
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=\linewidth]{09_fig_histograma_conteos_barrio}
+    \caption{Hurtos por barrio frente a las distribuciones de Poisson y binomial negativa.}
+    \label{fig:histograma}
+    \fuente{Elaboración propia.}
+\end{figure}
+
+La Tabla~\ref{tab:glm} y la Fig.~\ref{fig:glm} resumen los seis modelos. Por barrio, cada 100~m adicionales de distancia a una vía principal se asocian con una tasa 29\,\% menor (factor de 0,707). En el halado la reducción es del 25\,\% (0,755): los intervalos de confianza se superponen, de modo que la asociación no es más fuerte en esta modalidad. Al retirar los polígonos institucionales el resultado prácticamente no cambia. Por comuna, en cambio, la asociación no es significativa. El pseudo $R^2$ del modelo principal es de 0,017: la distancia se asocia con la tasa de forma clara, pero explica una parte pequeña de las diferencias entre barrios.
+
+\begin{table*}[t!]
+\centering
+\caption{Factor $\exp(\beta_1)$ por cada 100~m de distancia a vías principales (modelo binomial negativo).}
+\label{tab:glm}
+\small
+\begin{tabular}{cllcc}
+    \toprule
+    \textbf{Modelo} & \textbf{Unidad} & \textbf{Hurtos} & \textbf{$\exp(\beta_1)$} & \textbf{IC 95\,\%} \\
+    \midrule
+    1 & Barrio (269) & Todos & 0,707 & 0,655--0,764 \\
+    2 & Barrio (269) & Halado & 0,755 & 0,692--0,823 \\
+    3 & Comuna (16) & Todos & 0,842 & 0,590--1,202 \\
+    4 & Comuna (16) & Halado & 0,936 & 0,646--1,357 \\
+    5 & Barrio sin institucionales (249) & Todos & 0,709 & 0,656--0,766 \\
+    6 & Barrio sin institucionales (249) & Halado & 0,754 & 0,693--0,819 \\
+    \bottomrule
+\end{tabular}
+\fuente{Elaboración propia.}
+\end{table*}
+
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=\linewidth]{09_fig_glm_efecto_distancia}
+    \caption{Factor $\exp(\beta_1)$ e intervalo de confianza del 95\,\% de los seis modelos.}
+    \label{fig:glm}
+    \fuente{Elaboración propia.}
+\end{figure}
+
+%------------------------------------------------
+\subsection{Diagnóstico de residuos}
+\label{subsec:res-residuos}
+%------------------------------------------------
+
+\noindent Los residuos del modelo principal no se reparten de manera homogénea entre comunas (Fig.~\ref{fig:residuos}). El modelo subestima en La Candelaria, donde se registraron 6.549 hurtos frente a 3.857 predichos (razón de 1,70), y en Aranjuez, con una razón de 1,68. Sobreestima en El Poblado, donde se registraron 867 hurtos frente a 6.491 predichos (razón de 0,13). Este patrón por zonas indica heterogeneidad espacial.
+
+Además, los residuos de barrios vecinos se parecen: su índice de Moran es de 0,557 ($p = 0{,}001$). El LISA de los residuos identifica 41 barrios HH, que concentran 12.560 hurtos frente a unos 6.314 predichos, casi en la misma mancha de los focos de la sección~\ref{subsec:res-escala}. También identifica 38 barrios LL, de los cuales 22 están en El Poblado (Fig.~\ref{fig:lisa-residuos}). Esto indica dependencia espacial no recogida por el modelo.
+
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=\linewidth]{11_fig_residuos_por_comuna}
+    \caption{Residuos de Pearson del modelo binomial negativo por comuna.}
+    \label{fig:residuos}
+    \fuente{Elaboración propia.}
+\end{figure}
+
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=\linewidth]{11_fig_lisa_residuos}
+    \caption{Agrupamientos LISA de los residuos del modelo binomial negativo ($p < 0{,}05$).}
+    \label{fig:lisa-residuos}
+    \fuente{Elaboración propia.}
+\end{figure}
+
+%------------------------------------------------
+\subsection{Modelo autorregresivo espacial}
+\label{subsec:res-sar}
+%------------------------------------------------
+
+\noindent La Tabla~\ref{tab:sar} compara las dos estimaciones del SAR. Con mínimos cuadrados en dos etapas, $\rho$ no es significativo (0,356; $p = 0{,}139$) y los residuos conservan autocorrelación (Moran de 0,477). Con máxima verosimilitud, $\rho$ es de 0,820 ($p < 0{,}001$) y los residuos quedan sin autocorrelación (Moran de $-0{,}026$; $p = 0{,}282$). En ambos casos el efecto directo de la distancia es parecido al del modelo binomial negativo: una reducción del 23\,\% al 26\,\% por cada 100~m (Fig.~\ref{fig:sar}). Con máxima verosimilitud, el efecto total llega al 68\,\% y el 77\,\% de él corresponde al efecto indirecto, transmitido a través de los vecinos.
+
+\begin{table*}[t!]
+\centering
+\caption{Comparación del modelo binomial negativo y el SAR.}
+\label{tab:sar}
+\small
+\begin{tabular}{lcccc}
+    \toprule
+    \textbf{Modelo} & \textbf{$\rho$ ($p$)} & \textbf{Efecto directo} & \textbf{Efecto total} & \textbf{Moran de residuos ($p$)} \\
+    \midrule
+    Binomial negativo & -- & 0,707 ($-29$\,\%) & -- & 0,557 (0,001) \\
+    SAR, dos etapas & 0,356 (0,139) & 0,736 ($-26$\,\%) & 0,630 ($-37$\,\%) & 0,477 (0,001) \\
+    SAR, máxima verosimilitud & 0,820 ($<0{,}001$) & 0,772 ($-23$\,\%) & 0,324 ($-68$\,\%) & $-0{,}026$ (0,282) \\
+    \bottomrule
+\end{tabular}
+\fuente{Elaboración propia.}
+\end{table*}
+
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=\linewidth]{12_fig_efectos_sar}
+    \caption{Factor por cada 100~m: efecto directo y total en el modelo binomial negativo y en el SAR.}
+    \label{fig:sar}
+    \fuente{Elaboración propia.}
+\end{figure}
+
+%------------------------------------------------
+\subsection{Regresión ponderada geográficamente}
+\label{subsec:res-gwr}
+%------------------------------------------------
+
+\noindent El ancho de banda óptimo fue de 45 vecinos. La GWR reduce el AICc de 738,3, en la regresión global, a 508,4, y eleva el $R^2$ de 0,153 a 0,714. En la regresión global la distancia tiene un coeficiente de $-0{,}371$, equivalente a una reducción del 31\,\% por cada 100~m, cercana a la del modelo binomial negativo. En la GWR el efecto local va de $-3$\,\% a $-75$\,\%, con una mediana de $-38$\,\%. Con el valor $t$ crítico ajustado (2,95), 141 de los 269 barrios presentan un efecto significativo, todos negativos, entre $-19$\,\% y $-75$\,\%. La prueba de Monte Carlo indica que esta variación entre barrios no se debe al azar ($p < 0{,}01$).
+
+El efecto es más fuerte en el centro y en el fondo del valle (Fig.~\ref{fig:gwr}, Tabla~\ref{tab:gwr}). En la comuna La Candelaria la mediana es de $-67$\,\%, con un máximo de $-75$\,\% en los barrios El Chagualo y Jesús Nazareno. También es fuerte en Laureles Estadio y Guayabal, y en el sector de Robledo junto al río (barrio Universidad Nacional, $-71$\,\%). El efecto es más débil en la ladera: Popular registra $-25$\,\% y San Javier $-22$\,\%. En Doce de Octubre y Santa Cruz no es significativo en ningún barrio, y tampoco en la mayoría de los barrios de Robledo (22 de 26) y de Castilla (16 de 18). El índice de Moran de los residuos baja a 0,224 ($p = 0{,}001$), pero no desaparece.
+
+\begin{table}[ht!]
+\centering
+\caption{Efecto local de la distancia por comuna (GWR).}
+\label{tab:gwr}
+\small
+\begin{tabular}{lcc}
+    \toprule
+    \textbf{Comuna} & \textbf{Signif./total} & \textbf{Mediana (\%)} \\
+    \midrule
+    La Candelaria & 11/20 & $-67$ \\
+    Robledo & 4/26 & $-61$ \\
+    Laureles Estadio & 7/18 & $-60$ \\
+    Guayabal & 6/9 & $-58$ \\
+    Castilla & 2/18 & $-57$ \\
+    Buenos Aires & 17/17 & $-52$ \\
+    Villa Hermosa & 18/18 & $-49$ \\
+    El Poblado & 19/22 & $-47$ \\
+    Belén & 11/22 & $-43$ \\
+    La América & 8/13 & $-41$ \\
+    Aranjuez & 8/17 & $-41$ \\
+    Manrique & 15/15 & $-35$ \\
+    Popular & 6/12 & $-25$ \\
+    San Javier & 9/19 & $-22$ \\
+    Doce de Octubre & 0/12 & -- \\
+    Santa Cruz & 0/11 & -- \\
+    \bottomrule
+\end{tabular}
+\fuente{Elaboración propia. Signif./total: barrios con efecto significativo sobre el total de barrios de la comuna.}
+\end{table}
+
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=\linewidth]{14_fig_gwr_efecto_local}
+    \caption{Efecto local de la distancia a vías principales (GWR); en gris, barrios sin efecto significativo.}
+    \label{fig:gwr}
+    \fuente{Elaboración propia.}
+\end{figure}
+
+%------------------------------------------------
+\subsection{Análisis temporal}
+\label{subsec:res-temporal}
+%------------------------------------------------
+
+\noindent El número anual de hurtos varía sin una tendencia clara (Fig.~\ref{fig:serie}). Va de 3.748 en 2017 a 5.298 en 2022, con una media de 4.501 y un coeficiente de variación del 10,5\,\%. La composición sí cambia: el halado pasa de 2.148 hurtos en 2014 (47,5\,\%) a 4.382 en 2022 (82,7\,\%), y el atraco baja de 2.330 a 683.
+
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=\linewidth]{13_fig_serie_anual}
+    \caption{Hurtos por año, 2014--2022: total, halado y resto.}
+    \label{fig:serie}
+    \fuente{Elaboración propia.}
+\end{figure}
+
+El centro de los hurtos se desplaza hacia el norte (Fig.~\ref{fig:centro-anual}). En 2014 estaba 966~m al norte del centro de la ciudad; en 2021 estaba a 1.514~m y en 2022 a 1.447~m. Al mismo tiempo, la distancia estándar crece de 3.240~m a cerca de 3.700~m (+14\,\%), lo que indica que los hurtos se dispersan.
+
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=\linewidth]{13_fig_centro_dispersion}
+    \caption{Distancia al norte del centro de la ciudad y distancia estándar de los hurtos, por año.}
+    \label{fig:centro-anual}
+    \fuente{Elaboración propia.}
+\end{figure}
+
+El agrupamiento se mantiene en los tres periodos, con un índice de Moran cercano a 0,6, pero los focos cambian de lugar (Tabla~\ref{tab:periodos}, Fig.~\ref{fig:lisa-periodos}). La comuna La Candelaria pasa de 14 barrios HH en 2014--2016 a 7 en 2020--2022. En el mismo lapso, Aranjuez pasa de 6 a 12 y Buenos Aires de 5 a 10. Doce de Octubre y Santa Cruz, sin focos en los dos primeros periodos, tienen 3 y 2 en el último. Un total de 23 barrios son HH en los tres periodos.
+
+\begin{table*}[t!]
+\centering
+\caption{Índice de Moran y barrios foco por periodo.}
+\label{tab:periodos}
+\small
+\begin{tabular}{lcccccc}
+    \toprule
+    \textbf{Periodo} & \textbf{I de Moran} & \textbf{HH} & \textbf{LL} & \textbf{HH en La Candelaria} & \textbf{HH en Aranjuez} & \textbf{HH en Buenos Aires} \\
+    \midrule
+    2014--2016 & 0,630 & 36 & 47 & 14 & 6 & 5 \\
+    2017--2019 & 0,581 & 32 & 36 & 13 & 4 & 5 \\
+    2020--2022 & 0,593 & 46 & 52 & 7 & 12 & 10 \\
+    \bottomrule
+\end{tabular}
+\fuente{Elaboración propia. Todos los índices con $p = 0{,}001$.}
+\end{table*}
+
+\begin{figure*}[t!]
+    \centering
+    \includegraphics[width=0.95\textwidth]{13_fig_lisa_periodos}
+    \caption{Agrupamientos LISA de la tasa por barrio en 2014--2016, 2017--2019 y 2020--2022.}
+    \label{fig:lisa-periodos}
+    \fuente{Elaboración propia.}
+\end{figure*}

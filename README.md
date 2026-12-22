@@ -1,0 +1,44 @@
+# Portafolio analítica
+
+Análisis de datos, modelos estadísticos y visualización aplicados a problemas de seguridad, salud, finanzas y procesos electorales.
+
+**Jordan Castiblanco** · [github.com/jordan-27](https://github.com/jordan-27)
+
+## Áreas
+
+| Área | Contenido | Tipo | Estado |
+|---|---|---|---|
+| [Seguridad](seguridad/) | Hurto de motocicletas en Medellín, 2014-2022 | Proyecto propio | Análisis publicado; tablero en preparación |
+| [Salud](salud/) | Por definir | Proyecto propio | En preparación |
+| [Finanzas](finanzas/) | Riesgo actuarial y cobranza de cartera | Proyecto propio | En preparación |
+| [Procesos electorales](procesos-electorales/) | Análisis de datos electorales | Experiencia laboral | En preparación |
+
+## Proyecto destacado: ¿dónde se roban las motos en Medellín?
+
+[![Barrios foco del hurto de motocicletas en tres periodos](seguridad/hurto-motos-medellin/figura/13_fig_lisa_periodos.jpg)](seguridad/hurto-motos-medellin/)
+
+*En rojo, barrios con tasa alta rodeados de barrios con tasa alta; en azul, lo contrario.*
+
+- **Concentración:** 39 de los 269 barrios reúnen el 31 % de los 40.511 hurtos analizados.
+- **Escala:** el patrón es claro por barrio y desaparece al agregar por comuna.
+- **Cambio:** el foco se desplaza del centro hacia la ladera nororiental.
+
+[Ver el proyecto completo](seguridad/hurto-motos-medellin/)
+
+## Cómo se presenta cada proyecto
+
+Cada proyecto incluye la pregunta, los datos y su fuente, el método, los resultados, las limitaciones y las referencias. Cuando se usen datos simulados, se indicará de forma expresa.
+
+## Ejecutar los análisis
+
+Los análisis se probaron con Python 3.11.
+
+```bash
+git clone https://github.com/jordan-27/portafolio-analitica.git
+cd portafolio-analitica
+python -m venv .venv
+.venv\Scripts\activate        # En macOS o Linux: source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Después, sigue las instrucciones del README de cada proyecto.

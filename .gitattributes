@@ -1,0 +1,4 @@
+* text=auto
+*.shp binary
+*.dbf binary
+*.tif binary

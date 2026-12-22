@@ -1,0 +1,150 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Metodología}
+\label{sec:metodologia}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\noindent El análisis se desarrolló en tres fases. Primero se exploró la distribución espacial de los hurtos como patrón de puntos. Luego se agregaron por barrio y por comuna para medir la autocorrelación espacial y el efecto de la escala. Por último, se modeló la asociación con la distancia a vías principales, incorporando la dependencia y la heterogeneidad espacial. La dimensión temporal se analizó al final, con técnicas de las dos primeras fases.
+
+%------------------------------------------------
+\subsection{Análisis exploratorio de patrones de puntos}
+\label{subsec:met-puntos}
+%------------------------------------------------
+
+\noindent El análisis de puntos distingue dos tipos de propiedades \cite{libro}. Las de primer orden describen la intensidad, es decir, cuántos hurtos se esperan por unidad de área en cada lugar. Las de segundo orden describen la dependencia entre los puntos, es decir, si la presencia de un hurto se relaciona con la de otros cercanos. Ambas propiedades son difíciles de separar, porque una intensidad no constante también produce agrupamiento aparente.
+
+Para la intensidad se usó la estimación de densidad por kernel (KDE). Los hurtos se contaron en la malla de 25~m y se suavizaron con un kernel gaussiano; el resultado se expresó en hurtos por km\textsuperscript{2}. El ancho de banda cumple el papel del ancho de barra en un histograma: controla el equilibrio entre ruido y sobresuavizado. Se compararon anchos de 100, 250 y 500~m y se eligió 250~m como principal, porque distingue los focos sin fundirlos ni perder demasiado detalle. No se aplicó corrección de borde; con 250~m, el 97,3\,\% de la densidad estimada queda dentro de la ciudad.
+
+La centrografía resume la ubicación y la dispersión de los hurtos mediante el centro medio y la distancia estándar. Ambas medidas se compararon con las de la ciudad, calculadas sobre las 160.903 celdas urbanas, y se obtuvieron para el total de hurtos, para el halado y para el resto de modalidades.
+
+Para la dependencia se usaron las funciones G y F. La función G mide la proporción de hurtos cuyo vecino más cercano está a menos de una distancia $d$; la función F mide la proporción de lugares de la ciudad que tienen un hurto a menos de esa distancia. Ambas se compararon con una envolvente de 199 simulaciones de aleatoriedad espacial completa (CSR), que es la hipótesis nula de un proceso con intensidad constante. Las simulaciones se generaron dentro del contorno urbano, con submuestras de 1.000 hurtos y distancias de 0 a 1.000~m. Si la curva observada sale de la envolvente, el patrón no es aleatorio.
+
+Por último, la distancia a vías de cada hurto se extrajo de la capa ráster y su distribución se comparó con la de todas las celdas urbanas mediante funciones de distribución acumulada empíricas y el estadístico D de Kolmogórov-Smirnov.
+
+%------------------------------------------------
+\subsection{Autocorrelación espacial y efecto de la escala}
+\label{subsec:met-autocorrelacion}
+%------------------------------------------------
+
+\noindent Para el análisis por áreas se definió una matriz de pesos espaciales $W$ de contigüidad tipo reina (\textit{Queen}). Según esta matriz, dos barrios son vecinos si comparten al menos un punto de su frontera. La matriz se estandarizó por filas, de modo que el rezago espacial de un barrio corresponde al promedio de sus vecinos.
+
+La autocorrelación global se midió con el índice de Moran, que resume si los barrios con tasas altas tienden a estar junto a barrios con tasas altas. Su significancia se evaluó con 999 permutaciones aleatorias. El índice se calculó con la misma tasa por barrio y por comuna. Si el resultado cambia entre ambas escalas, se tiene una evidencia directa del MAUP.
+
+La autocorrelación local se midió con los indicadores LISA, que clasifican cada barrio significativo ($p < 0{,}05$) en alto-alto (HH), bajo-bajo (LL), bajo-alto (LH) o alto-bajo (HL). Se denomina foco a un barrio HH: uno con tasa alta rodeado de barrios con tasa alta.
+
+Como complemento, se agruparon los barrios con k-means según tres variables estandarizadas: tasa, porcentaje de halado y distancia media a vías. El número de grupos se eligió con el método del codo y el coeficiente de silueta.
+
+%------------------------------------------------
+\subsection{Modelo lineal generalizado}
+\label{subsec:met-glm}
+%------------------------------------------------
+
+\noindent Para evaluar la asociación con la distancia a vías se modeló el número de hurtos por unidad territorial. Los conteos presentan sobredispersión: la varianza es 117 veces la media, cuando la distribución de Poisson supone que ambas son iguales. Por eso se ajustó un modelo binomial negativo con enlace logarítmico y el logaritmo del área como compensación (\textit{offset}):
+
+\begin{equation}
+    \label{eq:glm}
+    \log E(Y_i) = \log(A_i) + \beta_0 + \beta_1 d_i
+\end{equation}
+
+\noindent donde:
+\begin{itemize}
+    \item $Y_i$ es el número de hurtos de la unidad $i$;
+    \item $A_i$ es el área de la unidad, que entra como compensación (\textit{offset});
+    \item $d_i$ es la distancia media a vías principales, en unidades de 100~m;
+    \item $\beta_0$ es el intercepto;
+    \item $\beta_1$ es el coeficiente de la distancia; $\exp(\beta_1)$ es el factor por el que se multiplica la tasa por cada 100~m adicionales.
+\end{itemize}
+
+Se ajustaron seis modelos: por barrio y por comuna, cada uno con todos los hurtos y con solo el halado, y dos de sensibilidad por barrio sin los 20 polígonos institucionales (universidades, parques, cementerios y otros). El modelo de Poisson se ajustó solo como diagnóstico.
+
+%------------------------------------------------
+\subsection{Diagnóstico de residuos}
+\label{subsec:met-residuos}
+%------------------------------------------------
+
+\noindent Los residuos de Pearson del modelo principal (barrio, todos los hurtos) se revisaron de dos formas. Primero, por comuna, para identificar zonas donde el modelo subestima o sobreestima de manera sistemática, lo que indicaría heterogeneidad espacial. Segundo, con el índice de Moran y LISA, para verificar si los residuos de barrios vecinos se parecen, lo que indicaría dependencia espacial. Cada problema orienta hacia una familia distinta de modelos.
+
+%------------------------------------------------
+\subsection{Modelo autorregresivo espacial (SAR)}
+\label{subsec:met-sar}
+%------------------------------------------------
+
+\noindent Para incorporar la dependencia se ajustó un modelo de rezago espacial:
+
+\begin{equation}
+    \label{eq:sar}
+    y = \rho W y + \beta_0 + \beta_1 x + \varepsilon
+\end{equation}
+
+\noindent donde:
+\begin{itemize}
+    \item $y$ es el logaritmo de la tasa, $\log(\text{tasa} + 1)$, por barrio;
+    \item $W$ es la matriz de pesos \textit{Queen} estandarizada por filas, y $Wy$ es el promedio de la tasa de los vecinos (rezago espacial);
+    \item $\rho$ es el parámetro autorregresivo: mide cuánto depende la tasa de un barrio de la de sus vecinos;
+    \item $x$ es la distancia media a vías, en unidades de 100~m, y $\beta_1$ su coeficiente;
+    \item $\varepsilon$ es el error aleatorio.
+\end{itemize}
+
+El modelo se estimó primero por mínimos cuadrados en dos etapas \cite{libro}. Este método reemplaza el término $Wy$, que depende de la misma variable respuesta, por una predicción construida con un instrumento: el rezago espacial de la distancia ($Wx$). Para que la estimación sea confiable, el instrumento debe estar fuertemente correlacionado con $Wy$. En este caso la correlación fue de apenas $-0{,}35$, por dos razones: la distancia explica una parte pequeña de las diferencias en la tasa entre barrios ($R^2$ de 0,15 en la regresión lineal global), y en una red vial densa el promedio de la distancia de los vecinos varía poco entre barrios. Con un instrumento débil, el estimador de $\rho$ pierde precisión: su error estándar crece y puede resultar no significativo aunque la dependencia exista. Usar también el segundo rezago ($W^2x$) no cambió el resultado. Como las pruebas de multiplicadores de Lagrange sobre la regresión lineal sí indicaban dependencia fuerte, se estimó además el modelo por máxima verosimilitud, que no requiere instrumentos.
+
+En este modelo, el coeficiente $\beta_1$ no se lee directamente como efecto, porque un cambio en un barrio se transmite a sus vecinos. Los efectos se obtuvieron de la matriz $S = (I - \rho W)^{-1}\beta_1$, que da tres medidas:
+\begin{itemize}
+    \item \textbf{efecto directo:} el promedio de la diagonal de $S$;
+    \item \textbf{efecto total:} el promedio de las sumas por fila de $S$;
+    \item \textbf{efecto indirecto:} la diferencia entre el total y el directo.
+\end{itemize}
+
+La capacidad del modelo para absorber la dependencia se evaluó con el índice de Moran de sus residuos.
+
+%------------------------------------------------
+\subsection{Regresión ponderada geográficamente (GWR)}
+\label{subsec:met-gwr}
+%------------------------------------------------
+
+\noindent Para evaluar la heterogeneidad se usó una regresión ponderada geográficamente, que estima un coeficiente para cada barrio:
+
+\begin{equation}
+    \label{eq:gwr}
+    y_i = \beta_0(u_i, v_i) + \beta_1(u_i, v_i)\, x_i + \varepsilon_i
+\end{equation}
+
+\noindent donde:
+\begin{itemize}
+    \item $y_i$ es $\log(\text{tasa} + 1)$ del barrio $i$;
+    \item $(u_i, v_i)$ son las coordenadas del centroide del barrio $i$;
+    \item $\beta_0(u_i, v_i)$ es el intercepto local, que cambia de un barrio a otro;
+    \item $\beta_1(u_i, v_i)$ es el efecto local de la distancia en el barrio $i$;
+    \item $x_i$ es la distancia media a vías, en unidades de 100~m;
+    \item $\varepsilon_i$ es el error aleatorio.
+\end{itemize}
+
+Cada regresión local pondera a los barrios cercanos con un kernel bicuadrado adaptativo, que usa un número fijo de vecinos. Ese número, el ancho de banda, se eligió minimizando el criterio de información de Akaike corregido (AICc). Para la significancia local se usó un valor $t$ crítico ajustado por el número de pruebas simultáneas. Con una prueba de Monte Carlo de 199 permutaciones se verificó si la variación del coeficiente entre barrios supera la esperada por azar. El ajuste se comparó con el de la regresión global mediante el AICc, y se calculó el índice de Moran de los residuos.
+
+%------------------------------------------------
+\subsection{Análisis temporal}
+\label{subsec:met-temporal}
+%------------------------------------------------
+
+\noindent La dimensión temporal se analizó en tres pasos:
+\begin{enumerate}
+    \item La serie anual de hurtos 2014--2022, para el total y por modalidad.
+    \item El centro medio y la distancia estándar de cada año, para identificar desplazamientos del centro de los hurtos o cambios en su dispersión.
+    \item El índice de Moran y los LISA de la tasa por barrio en tres periodos de tres años (2014--2016, 2017--2019 y 2020--2022), para saber si el agrupamiento se mantiene y si los focos cambian de lugar.
+\end{enumerate}
+
+%------------------------------------------------
+\subsection{Herramientas}
+\label{subsec:met-herramientas}
+%------------------------------------------------
+
+\noindent El procesamiento se realizó en Python con las librerías:
+\begin{itemize}
+    \item \texttt{geopandas}, \texttt{shapely} y \texttt{rasterio} para el manejo de datos espaciales;
+    \item \texttt{scipy} y \texttt{pointpats} para la densidad y las simulaciones;
+    \item \texttt{libpysal}, \texttt{esda} y \texttt{splot} para los pesos espaciales y la autocorrelación;
+    \item \texttt{scikit-learn} para k-means;
+    \item \texttt{statsmodels} para el modelo binomial negativo;
+    \item \texttt{spreg} para el SAR;
+    \item \texttt{mgwr} para la GWR.
+\end{itemize}
+
+Las permutaciones y las submuestras usan una semilla fija (2026) para que los resultados sean reproducibles.
