@@ -4,6 +4,17 @@ Análisis de datos, modelos estadísticos y visualización aplicados a problemas
 
 **Jordan Castiblanco** · [github.com/jordan-27](https://github.com/jordan-27)
 
+## Ver los tableros
+
+### [Abrir el portafolio en la web](https://jordan-27.github.io/portafolio-analitica/)
+
+Se abre en el navegador, sin instalar nada ni crear una cuenta.
+
+| [Seguridad: hurto de motos en Medellín](https://jordan-27.github.io/portafolio-analitica/seguridad/) | [Salud: dengue en Colombia](https://jordan-27.github.io/portafolio-analitica/salud/) |
+|:---:|:---:|
+| [<img src="seguridad/hurto-motos-medellin/figura/13_fig_lisa_periodos.jpg" alt="Abrir el tablero de hurto de motos" width="400">](https://jordan-27.github.io/portafolio-analitica/seguridad/) | [<img src="salud/dengue-colombia/figura/mapa_2024.png" alt="Abrir el tablero de dengue" width="260">](https://jordan-27.github.io/portafolio-analitica/salud/) |
+| **[Abrir tablero](https://jordan-27.github.io/portafolio-analitica/seguridad/)** | **[Abrir tablero](https://jordan-27.github.io/portafolio-analitica/salud/)** |
+
 ## Áreas
 
 | Área | Contenido | Tipo | Estado |
