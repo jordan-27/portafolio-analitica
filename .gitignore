@@ -20,3 +20,6 @@ seguridad/hurto-motos-medellin/datos_originales/hurto_de_moto.csv
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Resultados intermedios
+*.pkl

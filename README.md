@@ -9,7 +9,7 @@ Análisis de datos, modelos estadísticos y visualización aplicados a problemas
 | Área | Contenido | Tipo | Estado |
 |---|---|---|---|
 | [Seguridad](seguridad/) | Hurto de motocicletas en Medellín, 2014-2022 | Proyecto propio | [Tablero](https://jordan-27.github.io/portafolio-analitica/seguridad/) y análisis publicados |
-| [Salud](salud/) | Por definir | Proyecto propio | En preparación |
+| [Salud](salud/) | Dengue en Colombia, 2007-2024 | Proyecto propio | [Tablero](https://jordan-27.github.io/portafolio-analitica/salud/) y análisis publicados |
 | [Finanzas](finanzas/) | Riesgo actuarial y cobranza de cartera | Proyecto propio | En preparación |
 | [Procesos electorales](procesos-electorales/) | Análisis de datos electorales | Experiencia laboral | En preparación |
 

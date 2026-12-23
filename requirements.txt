@@ -16,3 +16,4 @@ spreg==1.9.0
 mgwr==2.2.1
 pointpats==2.5.5
 ipykernel==7.3.0
+openpyxl==3.1.5

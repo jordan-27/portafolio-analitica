@@ -1,5 +1,7 @@
 # Salud
 
-**Estado:** en preparación. Todavía no hay análisis publicados.
+| Proyecto | Pregunta | Métodos |
+|---|---|---|
+| [Dengue en Colombia](dengue-colombia/) | ¿Dónde y cuándo se concentra, y qué tanto se puede anticipar? | Canal endémico, ridge, boosting y evaluación fuera de muestra |
 
-Esta sección tendrá un proyecto propio con datos abiertos de salud: análisis visual, modelo y tablero. La pregunta y la fuente de datos están por definir.
+[Tablero interactivo](https://jordan-27.github.io/portafolio-analitica/salud/): incidencia por municipio, exceso de casos y pronósticos evaluados.

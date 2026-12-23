@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dengue en Colombia, 2007-2024 | Portafolio analítica</title>
+<meta name="description" content="Tablero histórico del dengue en Colombia: municipios, canal endémico y pronóstico evaluado a 1, 4 y 8 semanas.">
+<link rel="stylesheet" href="../estilo.css">
+<link rel="stylesheet" href="../tablero.css">
+<style>
+#mapa{height:min(80vh,720px)}
+.banda{fill:var(--s1);opacity:.18}.cb{fill:var(--eje);opacity:.45}
+.lo{fill:none;stroke:var(--tinta);stroke-width:2;stroke-linejoin:round}.lp{fill:none;stroke:var(--s1);stroke-width:2;stroke-linejoin:round}.lm{fill:none;stroke:var(--tinta2);stroke-width:1.5;stroke-dasharray:6 4}
+.ley i.l{height:3px;width:18px}
+</style>
+</head>
+<body>
+<header>
+<a href="../">Portafolio analítica</a>
+<h1>Dengue en Colombia: ¿dónde golpea y qué tanto se puede anticipar?</h1>
+<p>18 años de vigilancia semanal por municipio, de 2007 a 2024. <span class="suave">Es un análisis histórico: no muestra la situación actual ni reemplaza las alertas oficiales.</span></p>
+</header>
+<main>
+<div class="filtros">
+<label>Año<select id="fa"></select></label>
+<label>Departamento<select id="fd"></select></label>
+<button id="limpiar" type="button">Limpiar filtros</button>
+</div>
+<div class="kpis" aria-live="polite">
+<div class="tarjeta"><div class="suave">Casos</div><div class="v" id="k1"></div></div>
+<div class="tarjeta"><div class="suave">Casos por 100.000 habitantes</div><div class="v" id="k2"></div></div>
+<div class="tarjeta"><div class="suave">Muertes</div><div class="v" id="k3"></div></div>
+<div class="tarjeta"><div class="suave">Semanas por encima de lo esperado</div><div class="v" id="k4"></div></div>
+</div>
+<div class="rejilla">
+<section class="tarjeta">
+<h2 id="mt"></h2><p class="nota">Casos por 100.000 habitantes. Toca un municipio para filtrar por su departamento.</p>
+<svg id="mapa" role="img" aria-labelledby="mt"></svg><div class="ley" id="ml"></div>
+<p class="nota">San Andrés y Providencia aparece ampliado y fuera de su posición real.</p>
+</section>
+<div class="col">
+<section class="tarjeta"><h2>Incidencia por año</h2><p class="nota" id="an"></p><svg id="anual" role="img" aria-label="Incidencia por año"></svg>
+<details><summary>Ver tabla</summary><div class="desl" id="ta"></div></details></section>
+<section class="tarjeta"><h2>Municipios con mayor incidencia</h2><p class="nota">Casos por 100.000 habitantes. Solo municipios con 20 casos o más en el año.</p><svg id="rank" role="img" aria-label="Diez municipios con mayor incidencia"></svg>
+<details><summary>Ver todos los municipios</summary><div class="desl t2" id="tm"></div></details></section>
+</div>
+<section class="tarjeta ancho"><h2 id="ct"></h2><p class="nota" id="cn"></p><div class="ley" id="cl"></div>
+<svg id="canal" role="img" aria-labelledby="ct"></svg><details><summary>Ver tabla</summary><div class="desl" id="tc"></div></details></section>
+<section class="tarjeta ancho"><div class="cab"><h2 id="pt"></h2><div class="vista" role="group" aria-label="Anticipación del pronóstico"><button type="button" data-h="1">1 semana</button><button type="button" data-h="4">4 semanas</button><button type="button" data-h="8">8 semanas</button></div></div>
+<p class="nota" id="pn"></p><div class="ley" id="pl"></div><svg id="pron" role="img" aria-labelledby="pt"></svg>
+<details><summary>Ver tabla</summary><div class="desl" id="tp"></div></details></section>
+<section class="tarjeta ancho"><h2>¿El modelo es mejor que un método simple?</h2><p class="nota">Error promedio por departamento y semana, 2019-2024. Cada año se predijo solo con datos anteriores.</p><div class="desl" id="te"></div>
+<p>A 4 semanas, el modelo reduce el error relativo un 7 % frente a suponer que la última semana se repite. La mejora es estable en términos relativos, pero <strong>en número de casos no se distingue del azar</strong>. Frente al promedio histórico, la ventaja es amplia.</p>
+<p>Como alerta, a 4 semanas detecta el 82 % de las semanas por encima de lo esperado, casi igual que el método simple. <strong>De los inicios de brote, solo anticipa el 32 %.</strong></p></section>
+</div>
+<div class="textos">
+<section class="tarjeta"><h2>Hallazgos</h2><ul id="hz">
+<li>2024 fue el año con mayor incidencia de la serie: 593 casos por 100.000 habitantes, frente a 355 en 2010, el segundo más alto.</li>
+<li>26 municipios suman la mitad de los casos de los 18 años.</li>
+<li>Los grandes picos llegan cada 3 o 4 años. El calendario por sí solo explica poco: conocer las últimas semanas informa mucho más que el promedio histórico.</li>
+</ul><p><a href="https://github.com/jordan-27/portafolio-analitica/tree/main/salud/dengue-colombia">Método, datos y código</a></p></section>
+<section class="tarjeta"><h2>Cómo leer estos datos</h2><ul>
+<li>Son casos notificados y ya depurados. Quien no consulta no aparece.</li>
+<li>El pronóstico usa datos definitivos. En tiempo real los reportes llegan tarde, así que el error sería mayor.</li>
+<li>La incidencia usa toda la población. El INS usa solo la población en riesgo, por eso sus tasas son más altas.</li>
+<li>Bogotá no tiene transmisión local por su altitud.</li>
+<li>El modelo no incluye clima, serotipos ni control del mosquito.</li>
+</ul><p class="nota">Fuentes: Instituto Nacional de Salud, SIVIGILA, datos abiertos <a href="https://www.datos.gov.co/d/4hyg-wa9d">2007-2021</a> y <a href="https://www.datos.gov.co/d/wns8-p38i">2022-2024</a>. Población y límites municipales: DANE. Elaboración propia.</p></section>
+</div>
+</main>
+<footer>Jordan Castiblanco · <a href="https://github.com/jordan-27">github.com/jordan-27</a></footer>
+<div id="tip" hidden></div>
+<script src="datos.js"></script>
+<script src="../tablero.js"></script>
+<script>
+const D=window.DATOS,NA=D.anios.length,ULT=D.anios[NA-1],TER=Object.fromEntries(D.terr.map(t=>[t.c,t]));
+const E={a:ULT,d:'00',h:4},CORTES=[50,150,400,1000,2000],ETQ=['Menos de 50','50 a 150','150 a 400','400 a 1.000','1.000 a 2.000','2.000 o más'];
+const pos={};D.sem.forEach(([a,s],i)=>(pos[a]??=[]).push(i));
+const PRU=D.sem.map((x,i)=>i).filter(i=>D.sem[i][0]>=2019),kp=Object.fromEntries(PRU.map((i,k)=>[i,k]));
+[...D.anios].reverse().forEach(a=>$('fa').append(new Option(a,a)));
+$('fd').append(new Option('Todos','00'));D.terr.slice(1).sort((a,b)=>a.n.localeCompare(b.n,'es')).forEach(t=>$('fd').append(new Option(t.n,t.c)));
+D.terr.forEach(t=>{t.an=D.anios.map(a=>suma(pos[a].map(i=>t.s[i])));t.inc=t.s.map((n,i)=>n/t.p[D.anios.indexOf(D.sem[i][0])]*1e5)});
+// Percentil con interpolación lineal, igual que numpy.percentile
+const pct=(o,q)=>{const k=(o.length-1)*q,f=Math.floor(k);return o[f]+(k-f)*((o[f+1]??o[f])-o[f])};
+function canal(t,a){if(a<2012)return null;return pos[a].map(i=>{const w=Math.min(D.sem[i][1],52),v=[];
+ D.sem.forEach(([b,s],j)=>{if(b>=a-7&&b<a){const e=Math.abs(Math.min(s,52)-w);if(Math.min(e,52-e)<=1)v.push(t.inc[j])}});v.sort((x,y)=>x-y);return[pct(v,.25),pct(v,.5),pct(v,.75)]})}
+const mapa=$('mapa'),[W,H]=D.vista;
+D.mun.forEach(m=>{const p=nodo('path',{d:m.d,class:'b','fill-rule':'evenodd'});m.el=p;info(p,()=>textoMun(m));p.addEventListener('click',()=>{if(m.c===D.sin)return;E.d=E.d===m.c?'00':m.c;pintar()});mapa.append(p)});
+D.dep.forEach(x=>{x.el=nodo('path',{d:x.d,class:'c'});mapa.append(x.el)});
+const im=(m,i)=>m.p[i]?m.k[i]/m.p[i]*1e5:0;
+function textoMun(m){const i=D.anios.indexOf(E.a);if(m.c===D.sin)return[m.n,'Sin transmisión local por su altitud'];return[m.n,TER[m.c].n,f0.format(im(m,i))+' casos por 100.000 habitantes',f0.format(m.k[i])+(m.k[i]===1?' caso':' casos')+' en '+E.a]}
+// Gráfico de líneas por semana, con guía vertical y lectura única
+function lineas(id,n,capas,lect,tope){const an=angosto.matches,VW=an?330:1100,VH=an?230:270,x0=46,x1=VW-8,y0=VH-28,sv=$(id);sv.replaceChildren();sv.setAttribute('viewBox',`0 0 ${VW} ${VH}`);
+ const {paso,max}=escala(tope),X=k=>x0+k*(x1-x0)/(n-1),Yy=v=>y0-Math.min(v,max)/max*(y0-12);
+ for(let g=0;g<=max+1e-9;g+=paso)sv.append(nodo('line',{x1:x0,x2:x1,y1:Yy(g),y2:Yy(g),stroke:g?'var(--linea)':'var(--eje)'}),nodo('text',{x:x0-6,y:Yy(g)+4,'text-anchor':'end'},paso<1?f1.format(g):f0.format(g)));
+ [1,...(an?[13,26,39]:[5,10,15,20,25,30,35,40,45]),n].forEach(s=>sv.append(nodo('text',{x:X(s-1),y:VH-8,'text-anchor':s===n?'end':'middle'},(an?'S':'Sem. ')+s)));
+ capas.forEach(c=>{if(c.b)sv.append(nodo('path',{class:c.k,d:'M'+c.b.map((v,i)=>X(i)+' '+Yy(v[1])).join('L')+'L'+c.b.map((v,i)=>X(i)+' '+Yy(v[0])).reverse().join('L')+'Z'}));else sv.append(nodo('path',{class:c.k,d:'M'+c.l.map((v,i)=>X(i)+' '+Yy(v)).join('L')}))});
+ const g=nodo('line',{y1:12,y2:y0,stroke:'var(--tinta2)',visibility:'hidden'}),z=nodo('rect',{x:x0,y:0,width:x1-x0,height:VH,fill:'transparent',tabindex:0,'aria-label':'Usa las flechas para leer cada semana'});let k=n-1;
+ const ir=(cx,cy)=>{g.setAttribute('x1',X(k));g.setAttribute('x2',X(k));g.setAttribute('visibility','visible');mostrar(cx,cy,lect(k))},fuera=()=>{g.setAttribute('visibility','hidden');tip.hidden=true};
+ z.addEventListener('pointermove',e=>{const r=sv.getBoundingClientRect();k=Math.max(0,Math.min(n-1,Math.round(((e.clientX-r.left)/r.width*VW-x0)/(x1-x0)*(n-1))));ir(e.clientX,e.clientY)});z.addEventListener('pointerleave',fuera);z.addEventListener('blur',fuera);
+ const tec=()=>{const r=sv.getBoundingClientRect();ir(r.left+X(k)/VW*r.width,r.top+20)};z.addEventListener('focus',tec);z.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')k=Math.max(0,k-1);else if(e.key==='ArrowRight')k=Math.min(n-1,k+1);else return;e.preventDefault();tec()});sv.append(g,z)}
+function leyL(id,l){leyenda(id,l);[...$(id).children].forEach((s,i)=>{if(l[i][2])s.firstChild.className='l'})}
+function pintar(){
+ const t=TER[E.d],ia=D.anios.indexOf(E.a),P=pos[E.a],nom=E.d==='00'?'Colombia':t.n;tip.hidden=true;$('fa').value=E.a;$('fd').value=E.d;
+ const Q=canal(t,E.a),O=P.map(i=>t.inc[i]);
+ $('k1').textContent=f0.format(t.an[ia]);$('k2').textContent=f0.format(t.an[ia]/t.p[ia]*1e5);$('k3').textContent=f0.format(t.m[ia]);
+ $('k4').textContent=Q?O.filter((v,i)=>v>Q[i][2]).length+' de '+P.length:'Sin referencia';
+ $('mt').textContent='Incidencia por municipio, '+E.a+(E.d==='00'?'':', '+t.n);
+ D.mun.forEach(m=>{const v=im(m,ia);m.el.style.fill=!m.k[ia]||m.c===D.sin?'var(--ns)':`var(--q${CORTES.filter(c=>v>=c).length+1})`;m.el.classList.toggle('ap',E.d!=='00'&&m.c!==E.d)});
+ D.dep.forEach(x=>x.el.classList.toggle('ap',E.d!=='00'&&x.c!==E.d));
+ let v=[0,0,W,H];if(E.d!=='00'){const q=D.dep.find(x=>x.c===E.d).el.getBBox();v=[q.x,q.y,q.width,q.height]}const mg=.03*Math.max(v[2],v[3]);mapa.setAttribute('viewBox',[v[0]-mg,v[1]-mg,v[2]+2*mg,v[3]+2*mg].join(' '));
+ leyenda('ml',[['var(--ns)','Sin casos'],...ETQ.map((e,i)=>[`var(--q${i+1})`,e])]);
+ // Año
+ const an=angosto.matches,VW=an?330:520,sv=$('anual'),I=t.an.map((n,i)=>n/t.p[i]*1e5),{paso,max}=escala(Math.max(...I)),yy=n=>200-n/max*180,pa=(VW-48)/NA,bw=an?10:18;sv.replaceChildren();sv.setAttribute('viewBox',`0 0 ${VW} 230`);
+ for(let g=0;g<=max+1e-9;g+=paso)sv.append(nodo('line',{x1:44,x2:VW-4,y1:yy(g),y2:yy(g),stroke:g?'var(--linea)':'var(--eje)'}),nodo('text',{x:38,y:yy(g)+4,'text-anchor':'end'},f0.format(g)));
+ D.anios.forEach((a,i)=>{const x=44+(i+.5)*pa-bw/2,y=yy(I[i]),k=Math.min(4,200-y),g=nodo('g',{class:'m',opacity:a===E.a?1:.4,style:'cursor:pointer'});g.append(nodo('rect',{x:44+i*pa,y:15,width:pa,height:187,fill:'transparent',stroke:'none'}),nodo('path',{d:`M${x} 200V${y+k}q0 ${-k} ${k} ${-k}h${bw-2*k}q${k} 0 ${k} ${k}V200Z`,fill:'var(--s1)'}));
+  info(g,()=>[String(a),f0.format(I[i])+' casos por 100.000 habitantes',f0.format(t.an[i])+' casos',f0.format(t.m[i])+' muertes'],true);g.addEventListener('click',()=>{E.a=a;pintar()});sv.append(g);if(i%(an?4:2)===(NA-1)%(an?4:2)||(a===E.a&&!an&&false))sv.append(nodo('text',{x:x+bw/2,y:219,'text-anchor':'middle',class:a===E.a?'f':''},a))});
+ $('an').textContent=nom+'. Casos por 100.000 habitantes. En tono pleno, '+E.a+'.';
+ tabla('ta',['Año','Casos','Por 100.000','Graves','% graves','Muertes'],D.anios.map((a,i)=>[a,f0.format(t.an[i]),f1.format(I[i]),f0.format(t.g[i]),t.an[i]?f1.format(100*t.g[i]/t.an[i]):'-',f0.format(t.m[i])]));
+ // Municipios
+ const M=D.mun.filter(m=>m.c!==D.sin&&(E.d==='00'||m.c===E.d)).sort((a,b)=>im(b,ia)-im(a,ia)),top=M.filter(m=>m.k[ia]>=20).slice(0,10),rk=$('rank'),mt=Math.max(1,...top.map(m=>im(m,ia))),nx=an?142:192,lar=an?21:29;rk.replaceChildren();rk.setAttribute('viewBox',`0 0 ${VW} ${Math.max(1,top.length)*26+4}`);
+ if(!top.length)rk.append(nodo('text',{x:0,y:18},'Ningún municipio llegó a 20 casos'));
+ top.forEach((m,k)=>{const y=k*26+4,w=Math.max(4,im(m,ia)/mt*(VW-nx-63)),g=nodo('g',{class:'m'}),nb=E.d==='00'?m.n+(an?'':', '+TER[m.c].n):m.n;g.append(nodo('rect',{x:0,y:y-3,width:VW,height:26,fill:'transparent',stroke:'none'}),nodo('text',{x:nx,y:y+14,'text-anchor':'end',class:'f'},nb.length>lar?nb.slice(0,lar-1)+'…':nb),nodo('path',{d:`M${nx+8} ${y}h${w-4}q4 0 4 4v12q0 4 -4 4h${4-w}Z`,fill:'var(--s1)'}),nodo('text',{x:nx+14+w,y:y+14,class:'f'},f0.format(im(m,ia))));info(g,()=>textoMun(m),true);rk.append(g)});
+ tabla('tm',['Municipio','Departamento','Casos','Por 100.000','Población'],M.map(m=>[m.n,TER[m.c].n,f0.format(m.k[ia]),f1.format(im(m,ia)),m.p[ia]?f0.format(m.p[ia]):'-']));
+ // Canal endémico
+ $('ct').textContent='Casos semanales frente a lo esperado, '+nom+', '+E.a;
+ $('cn').textContent=Q?'Casos por 100.000 habitantes. La franja va del percentil 25 al 75 de los años anteriores, hasta siete. Por encima de ella hay más casos de lo esperado.':'Casos por 100.000 habitantes. Antes de 2012 no hay suficientes años previos para calcular lo esperado.';
+ const S=P.map(i=>D.sem[i][1]);
+ lineas('canal',P.length,[...(Q?[{b:Q.map(q=>[q[0],q[2]]),k:'cb'},{l:Q.map(q=>q[1]),k:'lm'}]:[]),{l:O,k:'lo'}],k=>['Semana '+S[k]+' de '+E.a,'Observado: '+f1.format(O[k])+' por 100.000 ('+f0.format(t.s[P[k]])+' casos)',...(Q?['Esperado: '+f1.format(Q[k][0])+' a '+f1.format(Q[k][2]),O[k]>Q[k][2]?'Por encima de lo esperado':'Sin exceso de casos']:[])],Math.max(...O,...(Q?Q.map(q=>q[2]):[0]),.1));
+ leyL('cl',[['var(--tinta)','Observado',1],...(Q?[['var(--tinta2)','Mediana histórica',1],['var(--eje)','Rango esperado']]:[])]);
+ tabla('tc',['Semana','Casos','Por 100.000',...(Q?['Percentil 25','Mediana','Percentil 75']:[])],P.map((i,k)=>[S[k],f0.format(t.s[i]),f2.format(O[k]),...(Q?Q[k].map(q=>f2.format(q)):[])]));
+ // Pronóstico
+ const hay=E.a>=2019;$('pt').textContent='Lo que el modelo habría pronosticado, '+nom+', '+E.a;document.querySelectorAll('[data-h]').forEach(b=>{b.setAttribute('aria-pressed',+b.dataset.h===E.h);b.disabled=!hay});
+ if(hay){const F=t.f[E.h].map(z=>P.map(i=>z[kp[i]])),C=P.map(i=>t.s[i]),den=P.filter((i,k)=>C[k]>=F[1][k]-.5&&C[k]<=F[2][k]+.5).length;
+  $('pn').textContent=`Casos por semana. Cada punto se predijo ${E.h} ${E.h===1?'semana':'semanas'} antes. En ${E.a}, ${den} de ${P.length} semanas quedaron dentro del intervalo del 80 %.`;
+  lineas('pron',P.length,[{b:P.map((i,k)=>[F[1][k],F[2][k]]),k:'banda'},{l:F[0],k:'lp'},{l:C,k:'lo'}],k=>['Semana '+S[k]+' de '+E.a,'Observado: '+f0.format(C[k])+' casos','Pronóstico: '+f0.format(F[0][k]),'Intervalo del 80 %: '+f0.format(F[1][k])+' a '+f0.format(F[2][k])],Math.max(...C,...F[0],1)*1.35);
+  leyL('pl',[['var(--tinta)','Observado',1],['var(--s1)','Pronóstico',1],['color-mix(in srgb,var(--s1) 25%,var(--sup))','Intervalo del 80 %']]);
+  tabla('tp',['Semana','Observado','Pronóstico','Límite inferior','Límite superior'],P.map((i,k)=>[S[k],f0.format(C[k]),...F.map(z=>f0.format(z[k]))]))}
+ else{$('pn').textContent='El modelo se evaluó entre 2019 y 2024. Elige uno de esos años para ver sus pronósticos.';['pron','pl','tp'].forEach(i=>$(i).replaceChildren())}
+}
+const f2=new Intl.NumberFormat('es-CO',{minimumFractionDigits:2,maximumFractionDigits:2});
+const MOD=[['Ensamble','Modelo (promedio de dos)'],['Boosting','Solo árboles (boosting)'],['Ridge','Solo regresión (ridge)'],['Última semana','Repetir la última semana'],['Mismo periodo del año anterior','Mismo periodo del año anterior'],['Mediana histórica','Mediana histórica']];
+tabla('te',['Método','Casos, 1 sem.','Casos, 4 sem.','Casos, 8 sem.','Relativo, 4 sem.'],MOD.map(([k,n])=>[n,...[1,4,8].map(h=>f1.format(D.ev.find(e=>e[0]===h&&e[1]===k)[2])),f2.format(D.ev.find(e=>e[0]===4&&e[1]===k)[3])]));
+$('fa').onchange=e=>{E.a=+e.target.value;pintar()};$('fd').onchange=e=>{E.d=e.target.value;pintar()};document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{E.h=+b.dataset.h;pintar()});
+$('limpiar').onclick=()=>{Object.assign(E,{a:ULT,d:'00',h:4});pintar()};angosto.addEventListener('change',pintar);pintar();
+</script>
+</body>
+</html>
