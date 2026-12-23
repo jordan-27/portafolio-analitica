@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hurto de motos en Medellín, 2014-2022 | Portafolio analítica</title>
+<meta name="description" content="Tablero histórico de 40.511 hurtos de motocicleta en Medellín por barrio, año, modalidad y hora.">
+<link rel="stylesheet" href="../estilo.css">
+<style>
+.filtros{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:20px 0;padding:12px 0;position:sticky;top:0;background:var(--plano);z-index:5}
+label{font-size:.85rem;color:var(--tinta2);display:grid;gap:4px}
+select,button{font:inherit;color:var(--tinta);background:var(--sup);border:1px solid var(--eje);border-radius:7px;padding:7px 10px;min-height:40px}
+button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
+.kpis .v{font-size:1.75rem;font-weight:600;line-height:1.2;overflow-wrap:anywhere}
+.kpis .v.txt{font-size:1.2rem}
+.rejilla{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:14px}
+.col{display:grid;gap:14px;align-content:start;min-width:0}
+.ancho{grid-column:1/-1}
+.cab{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center}
+.vista{display:flex}.vista button{border-radius:0;font-size:.85rem;min-height:36px}.vista button:first-child{border-radius:7px 0 0 7px}.vista button:last-child{border-radius:0 7px 7px 0;border-left:0}
+.vista [aria-pressed=true]{background:var(--tinta);color:var(--sup)}
+svg{display:block;width:100%;height:auto}
+svg text{fill:var(--tinta2);font-size:12px}svg text.f{fill:var(--tinta)}
+#mapa{height:min(74vh,660px)}
+#mapa .b{stroke:var(--sup);stroke-width:.6;vector-effect:non-scaling-stroke;cursor:pointer}
+#mapa .c{fill:none;stroke:var(--tinta);stroke-width:1.1;vector-effect:non-scaling-stroke;pointer-events:none}
+#mapa .ap{opacity:.18}
+#mapa .b:hover,.m:hover,.m:focus{filter:brightness(1.12);stroke:var(--tinta);stroke-width:1.5}
+.ley{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.82rem;color:var(--tinta2);margin:8px 0}
+.ley span{display:inline-flex;align-items:center;gap:6px}.ley i{width:14px;height:14px;border-radius:3px}
+details{margin-top:10px;font-size:.9rem}summary{cursor:pointer;color:var(--enlace)}
+.desl{overflow:auto;max-height:360px;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:5px 8px;border-bottom:1px solid var(--linea);text-align:right;white-space:nowrap}
+th:first-child,td:first-child,.t2 th:nth-child(2),.t2 td:nth-child(2){text-align:left}
+thead th{position:sticky;top:0;background:var(--sup);color:var(--tinta2);font-weight:500}
+#tip{position:fixed;pointer-events:none;background:var(--sup);border:1px solid var(--eje);border-radius:8px;padding:8px 11px;font-size:.85rem;box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:9;max-width:270px}
+#tip[hidden]{display:none}#tip b{display:block}#tip div{color:var(--tinta2)}
+.textos{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.textos ul{padding-left:1.1em;margin:.6em 0 0}.textos li{margin:.45em 0}
+@media(max-width:860px){.rejilla,.textos{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:1fr 1fr}#mapa{height:auto;max-height:80vh}.filtros{position:static}.filtros label{flex:1 1 140px}select{width:100%}}
+</style>
+</head>
+<body>
+<header>
+<a href="../">Portafolio analítica</a>
+<h1>¿Dónde y cuándo se roban las motos en Medellín?</h1>
+<p>40.511 hurtos denunciados con coordenadas en las 16 comunas urbanas, entre 2014 y 2022. <span class="suave">Es un análisis histórico: no muestra la situación actual.</span></p>
+</header>
+<main>
+<div class="filtros">
+<label>Periodo<select id="fp"></select></label>
+<label>Comuna<select id="fc"></select></label>
+<label>Modalidad<select id="fm"><option value="t">Todas</option><option value="h">Halado (moto estacionada)</option><option value="r">Atraco y otras</option></select></label>
+<button id="limpiar" type="button">Limpiar filtros</button>
+</div>
+<div class="kpis" aria-live="polite">
+<div class="tarjeta"><div class="suave">Hurtos</div><div class="v" id="k1"></div></div>
+<div class="tarjeta"><div class="suave">Hurtos por km² al año</div><div class="v" id="k2"></div></div>
+<div class="tarjeta"><div class="suave" id="k3t">Halado</div><div class="v" id="k3"></div></div>
+<div class="tarjeta"><div class="suave">Barrio con mayor tasa</div><div class="v txt" id="k4"></div></div>
+</div>
+<div class="rejilla">
+<section class="tarjeta">
+<div class="cab"><h2 id="mt"></h2><div class="vista" role="group" aria-label="Qué muestra el mapa"><button type="button" id="v1">Tasa</button><button type="button" id="v2">Barrios foco</button></div></div>
+<p class="nota" id="mn"></p>
+<svg id="mapa" role="img" aria-labelledby="mt"></svg>
+<div class="ley" id="ml"></div>
+</section>
+<div class="col">
+<section class="tarjeta">
+<h2>Hurtos por año</h2><p class="nota" id="an"></p>
+<div class="ley" id="al"></div><svg id="anios" viewBox="0 0 520 230" role="img" aria-label="Hurtos por año y modalidad"></svg>
+<details><summary>Ver tabla</summary><div class="desl" id="ta"></div></details>
+</section>
+<section class="tarjeta">
+<h2>Barrios con mayor tasa</h2><p class="nota">Hurtos por km² al año. Los 10 primeros de la selección.</p>
+<svg id="rank" role="img" aria-label="Diez barrios con mayor tasa"></svg>
+<details><summary>Ver todos los barrios</summary><div class="desl t2" id="tb"></div></details>
+</section>
+</div>
+<section class="tarjeta ancho">
+<h2>Día y hora del hurto</h2><p class="nota" id="hn"></p>
+<svg id="reloj" viewBox="0 0 1100 250" role="img" aria-label="Hurtos por día de la semana y hora"></svg>
+<div class="ley" id="hl"></div>
+<details><summary>Ver tabla</summary><div class="desl" id="th"></div></details>
+</section>
+</div>
+<div class="textos">
+<section class="tarjeta"><h2>Hallazgos del estudio</h2>
+<ul>
+<li>39 de los 269 barrios son focos y reúnen el 31 % de los hurtos.</li>
+<li>El foco se desplaza del centro hacia la ladera nororiental: La Candelaria pasa de 14 barrios foco en 2014-2016 a 7 en 2020-2022, y Aranjuez, de 6 a 12.</li>
+<li>El halado pasa del 47,5 % de los hurtos en 2014 al 82,7 % en 2022. Parte del cambio podría venir de la forma de clasificar los casos.</li>
+<li>Cada 100 m más lejos de una vía principal se asocian con una tasa 29 % menor. Es una asociación, no una causa.</li>
+</ul>
+<p><a href="https://github.com/jordan-27/portafolio-analitica/tree/main/seguridad/hurto-motos-medellin">Método, artículo y código</a></p></section>
+<section class="tarjeta"><h2>Cómo leer estos datos</h2>
+<ul>
+<li>Son hurtos denunciados: puede haber subregistro, distinto en cada zona.</li>
+<li>La tasa es por área, no por número de motos. Una tasa alta puede reflejar más circulación y no más riesgo.</li>
+<li>La hora es aproximada: cerca del 70 % de los casos está registrado en punto o a la media.</li>
+<li>En barrios pequeños, pocos casos bastan para producir una tasa alta.</li>
+</ul>
+<p class="nota">Fuentes: Alcaldía de Medellín, SISC, <a href="https://medata.app.medellin.gov.co/dataset/1-027-23-000014"><i>Hurto de moto</i></a>, MEData (versión del 6 de marzo de 2025). Límites de barrios y comunas: GeoMedellín. Elaboración propia.</p></section>
+</div>
+</main>
+<footer>Jordan Castiblanco · <a href="https://github.com/jordan-27">github.com/jordan-27</a></footer>
+<div id="tip" hidden></div>
+<script src="datos.js"></script>
+<script>
+const D=window.DATOS,$=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg';
+const f0=new Intl.NumberFormat('es-CO',{maximumFractionDigits:0,useGrouping:'always'}),f1=new Intl.NumberFormat('es-CO',{minimumFractionDigits:1,maximumFractionDigits:1,useGrouping:'always'});
+const PER=['2014-2022','2014-2016','2017-2019','2020-2022'],DIAS=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+const COM=Object.fromEntries(D.comunas.map(c=>[c.c,c.n])),CORTES=[10,25,50,100,150];
+const ETQ=['Menos de 10','10 a 25','25 a 50','50 a 100','100 a 150','150 o más'];
+const LISA={1:['var(--hh)','Foco: tasa alta entre barrios de tasa alta'],3:['var(--ll)','Tasa baja entre barrios de tasa baja'],2:['var(--at)','Atípico: distinto de sus vecinos'],0:['var(--ns)','Sin patrón significativo']};
+const E={p:PER[0],c:0,m:'t',v:'tasa'};
+const suma=a=>a.reduce((x,y)=>x+y,0);
+function nodo(t,at={},txt){const e=document.createElementNS(NS,t);for(const k in at)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;return e}
+function opcion(s,v,t,g){const o=new Option(t,v);(g||s).append(o)}
+const g1=document.createElement('optgroup'),g2=document.createElement('optgroup');g1.label='Periodos';g2.label='Años';
+PER.forEach(p=>opcion(0,p,p==='2014-2022'?'2014-2022 (todo)':p,g1));D.anios.forEach(a=>opcion(0,a,a,g2));$('fp').append(g1,g2);
+opcion($('fc'),0,'Todas');[...D.comunas].sort((a,b)=>a.n.localeCompare(b.n,'es')).forEach(c=>opcion($('fc'),c.c,c.n));
+// Información emergente, con ratón, toque o teclado
+const tip=$('tip');
+function mostrar(x,y,l){tip.replaceChildren(...l.map((t,i)=>{const e=document.createElement(i?'div':'b');e.textContent=t;return e}));tip.hidden=false;
+ const r=tip.getBoundingClientRect();tip.style.left=Math.max(6,Math.min(x+14,innerWidth-r.width-6))+'px';tip.style.top=(y+r.height+20>innerHeight?y-r.height-12:y+14)+'px'}
+function info(e,l,teclado){e.addEventListener('pointermove',v=>mostrar(v.clientX,v.clientY,l()));e.addEventListener('pointerleave',()=>tip.hidden=true);
+ if(teclado){e.setAttribute('tabindex',0);e.setAttribute('role','img');e.setAttribute('aria-label',l().join('. '));e.addEventListener('focus',()=>{const r=e.getBoundingClientRect();mostrar(r.right,r.top,l())});e.addEventListener('blur',()=>tip.hidden=true)}}
+addEventListener('scroll',()=>tip.hidden=true,{passive:true});
+function tabla(id,cab,filas){const t=document.createElement('table'),h=t.createTHead().insertRow();cab.forEach(c=>{const e=document.createElement('th');e.scope='col';e.textContent=c;h.append(e)});
+ const b=t.createTBody();filas.forEach(f=>{const r=b.insertRow();f.forEach(c=>r.insertCell().textContent=c)});$(id).replaceChildren(t)}
+function leyenda(id,l){$(id).replaceChildren(...l.map(([c,t])=>{const s=document.createElement('span'),i=document.createElement('i');i.style.background=c;s.append(i,t);return s}))}
+// Mapa: se dibuja una vez y luego solo cambian los colores
+const mapa=$('mapa'),[W,H]=D.vista;
+D.barrios.forEach((b,i)=>{const p=nodo('path',{d:b.d,class:'b','fill-rule':'evenodd'});b.el=p;info(p,()=>textoBarrio(i));p.addEventListener('click',()=>{E.c=E.c===b.c?0:b.c;pintar()});mapa.append(p)});
+D.comunas.forEach(c=>{c.el=nodo('path',{d:c.d,class:'c'});mapa.append(c.el)});
+let R=[];
+function textoBarrio(i){const b=D.barrios[i],r=R[i],l=[b.n,'Comuna '+COM[b.c],f1.format(r.t)+' hurtos por km² al año',f0.format(r.n)+(r.n===1?' hurto':' hurtos')+' en '+E.p];if(E.v==='foco')l.push(LISA[gl(D.lisa[E.p][i])][1]);return l}
+const gl=q=>q===4?2:q;
+function anios(){return PER.includes(E.p)?(([a,b])=>D.anios.map((_,i)=>i).filter(i=>D.anios[i]>=a&&D.anios[i]<=b))(E.p.split('-').map(Number)):[D.anios.indexOf(+E.p)]}
+const angosto=matchMedia('(max-width:600px)');angosto.addEventListener('change',()=>pintar());
+function pintar(){
+ const an=angosto.matches,VW=an?330:520;
+ const A=anios(),h=E.m!=='r',r=E.m!=='h',foco=PER.includes(E.p)&&E.m==='t';if(!foco)E.v='tasa';
+ $('fp').value=E.p;$('fc').value=E.c;$('fm').value=E.m;tip.hidden=true;
+ R=D.barrios.map(b=>{const n=suma(A.map(i=>(h?b.h[i]:0)+(r?b.r[i]:0)));return{n,t:n/b.a/A.length}});
+ const S=D.barrios.map((b,i)=>i).filter(i=>!E.c||D.barrios[i].c===E.c),N=suma(S.map(i=>R[i].n)),area=suma(S.map(i=>D.barrios[i].a));
+ const orden=[...S].sort((a,b)=>R[b].t-R[a].t);
+ $('k1').textContent=f0.format(N);$('k2').textContent=f1.format(N/area/A.length);
+ // La participación del halado se calcula siempre sobre todas las modalidades
+ const hal=suma(S.map(i=>suma(A.map(a=>D.barrios[i].h[a])))),tot=hal+suma(S.map(i=>suma(A.map(a=>D.barrios[i].r[a]))));
+ $('k3t').textContent='Halado, del total de modalidades';$('k3').textContent=tot?f1.format(100*hal/tot)+' %':'Sin casos';
+ $('k4').textContent=N?D.barrios[orden[0]].n+(E.c?'':' ('+COM[D.barrios[orden[0]].c]+')'):'Sin casos';
+ // Mapa
+ $('v1').setAttribute('aria-pressed',E.v==='tasa');$('v2').setAttribute('aria-pressed',E.v==='foco');$('v2').disabled=!foco;
+ $('mt').textContent=(E.v==='foco'?'Barrios foco, ':'Tasa de hurtos por barrio, ')+E.p;
+ $('mn').textContent=E.v==='foco'?'Agrupamientos LISA, p < 0,05, calculados con toda la ciudad.':'Hurtos por km² al año. Toca un barrio para filtrar por su comuna.'+(foco?'':' La vista de barrios foco solo existe para los periodos y con todas las modalidades.');
+ D.barrios.forEach((b,i)=>{b.el.style.fill=E.v==='foco'?LISA[gl(D.lisa[E.p][i])][0]:`var(--q${CORTES.filter(c=>R[i].t>=c).length+1})`;b.el.classList.toggle('ap',!!E.c&&b.c!==E.c)});
+ D.comunas.forEach(c=>c.el.classList.toggle('ap',!!E.c&&c.c!==E.c));
+ let v=[0,0,W,H];if(E.c){const q=D.comunas.find(c=>c.c===E.c).el.getBBox();v=[q.x,q.y,q.width,q.height]}
+ const mg=.03*Math.max(v[2],v[3]);mapa.setAttribute('viewBox',[v[0]-mg,v[1]-mg,v[2]+2*mg,v[3]+2*mg].join(' '));
+ leyenda('ml',E.v==='foco'?[1,3,2,0].map(k=>LISA[k]):ETQ.map((t,i)=>[`var(--q${i+1})`,t]));
+ // Años
+ const Y=D.anios.map((a,i)=>({a,h:h?suma(S.map(j=>D.barrios[j].h[i])):0,r:r?suma(S.map(j=>D.barrios[j].r[i])):0}));
+ const mx=Math.max(1,...Y.map(y=>y.h+y.r)),pot=10**Math.floor(Math.log10(mx)),paso=[.2,.5,1,2].map(k=>k*pot).find(k=>mx/k<=5&&k>=1)||Math.max(1,2*pot),tope=Math.ceil(mx/paso)*paso;
+ const sv=$('anios');sv.replaceChildren();sv.setAttribute('viewBox',`0 0 ${VW} 230`);const paso9=(VW-48)/9,bw=an?18:24;const yy=n=>200-n/tope*180;
+ for(let g=0;g<=tope+1e-9;g+=paso){sv.append(nodo('line',{x1:44,x2:VW-4,y1:yy(g),y2:yy(g),stroke:g?'var(--linea)':'var(--eje)'}),nodo('text',{x:38,y:yy(g)+4,'text-anchor':'end'},f0.format(g)))}
+ const barra=(x,y0,y1,c,cima)=>{const w=bw,k=cima?Math.min(4,y0-y1):0;return nodo('path',{d:`M${x} ${y0}V${y1+k}q0 ${-k} ${k} ${-k}h${w-2*k}q${k} 0 ${k} ${k}V${y0}Z`,fill:c})};
+ Y.forEach((y,i)=>{const x=44+(i+.5)*paso9-bw/2,g=nodo('g',{class:'m',opacity:A.includes(i)?1:.35}),t=y.h+y.r,sep=y.h&&y.r?2:0;
+  g.append(nodo('rect',{x:44+i*paso9,y:15,width:paso9,height:187,fill:'transparent',stroke:'none'}));
+  if(y.h)g.append(barra(x,200,yy(y.h),'var(--s1)',!y.r));if(y.r&&yy(y.h)-sep>yy(t))g.append(barra(x,yy(y.h)-sep,yy(t),'var(--s2)',true));
+  info(g,()=>[String(y.a),...(h&&r?[f0.format(t)+' hurtos en total']:[]),...(h?['Halado: '+f0.format(y.h)]:[]),...(r?['Atraco y otras: '+f0.format(y.r)]:[])],true);
+  sv.append(g,nodo('text',{x:x+bw/2,y:219,'text-anchor':'middle',class:A.includes(i)?'f':''},y.a))});
+ $('an').textContent=(E.c?COM[E.c]:'Toda la ciudad')+'. '+(A.length<9?'En tono pleno, el periodo elegido.':'Todos los años.');
+ leyenda('al',[...(h?[['var(--s1)','Halado']]:[]),...(r?[['var(--s2)','Atraco y otras']]:[])]);
+ tabla('ta',['Año',...(h?['Halado']:[]),...(r?['Atraco y otras']:[]),...(h&&r?['Total','% halado']:[])],Y.map(y=>[y.a,...(h?[f0.format(y.h)]:[]),...(r?[f0.format(y.r)]:[]),...(h&&r?[f0.format(y.h+y.r),y.h+y.r?f1.format(100*y.h/(y.h+y.r)):'-']:[])]));
+ // Barrios
+ const top=orden.slice(0,10).filter(i=>R[i].n),rk=$('rank'),mt=Math.max(1,...top.map(i=>R[i].t));rk.replaceChildren();const nx=an?142:192,lar=an?21:29;rk.setAttribute('viewBox',`0 0 ${VW} ${Math.max(1,top.length)*26+4}`);
+ if(!top.length)rk.append(nodo('text',{x:0,y:18},'Sin casos en esta selección'));
+ top.forEach((i,k)=>{const y=k*26+4,w=Math.max(4,R[i].t/mt*(VW-nx-63)),g=nodo('g',{class:'m'}),nb=D.barrios[i].n;
+  g.append(nodo('rect',{x:0,y:y-3,width:VW,height:26,fill:'transparent',stroke:'none'}),nodo('text',{x:nx,y:y+14,'text-anchor':'end',class:'f'},nb.length>lar?nb.slice(0,lar-1)+'…':nb),
+   nodo('path',{d:`M${nx+8} ${y}h${w-4}q4 0 4 4v12q0 4 -4 4h${4-w}Z`,fill:'var(--s1)'}),nodo('text',{x:nx+14+w,y:y+14,class:'f'},f1.format(R[i].t)));info(g,()=>textoBarrio(i),true);rk.append(g)});
+ tabla('tb',['Barrio','Comuna','Hurtos','Por km² al año','Área (km²)'],orden.map(i=>{const b=D.barrios[i];return[b.n,COM[b.c],f0.format(R[i].n),f1.format(R[i].t),b.a.toLocaleString('es-CO',{minimumFractionDigits:2,maximumFractionDigits:2})]}));
+ // Día y hora
+ const Z=new Array(168).fill(0);D.comunas.forEach((c,ci)=>{if(E.c&&c.c!==E.c)return;A.forEach(a=>[h,r].forEach((ok,m)=>{if(ok)D.reloj[ci][a][m].forEach((n,k)=>Z[k]+=n)}))});
+ const mz=Math.max(...Z),rj=$('reloj'),ch=(1100-86)/24;rj.replaceChildren();rj.setAttribute('viewBox',an?'0 0 330 456':'0 0 1100 250');
+ const caja=(i,u)=>an?{x:44+i*41,y:22+u*18,width:39,height:16}:{x:86+u*ch,y:i*31+1,width:ch-2,height:29};
+ const nivel=n=>n?Math.min(6,1+Math.floor(n/mz*5.999)):0;
+ DIAS.forEach((d,i)=>{rj.append(an?nodo('text',{x:63.5+i*41,y:14,'text-anchor':'middle',class:'f'},d.slice(0,3)):nodo('text',{x:78,y:i*31+21,'text-anchor':'end',class:'f'},d));
+  for(let u=0;u<24;u++){const n=Z[i*24+u],q=nodo('rect',{...caja(i,u),rx:3,class:'m',fill:n?`var(--q${nivel(n)})`:'var(--linea)'});info(q,()=>[d+', '+u+':00 a '+u+':59',f0.format(n)+(n===1?' hurto':' hurtos'),N?f1.format(100*n/N)+' % de la selección':'']);rj.append(q)}});
+ for(let u=0;u<24;u+=3)rj.append(an?nodo('text',{x:38,y:35+u*18,'text-anchor':'end'},u+':00'):nodo('text',{x:86+u*ch+(ch-2)/2,y:236,'text-anchor':'middle'},u+':00'));
+ const k=Z.indexOf(mz);$('hn').textContent=N<500?'Hay menos de 500 casos en esta selección: no alcanza para identificar un patrón horario confiable.':`El momento con más hurtos es el ${DIAS[k/24|0].toLowerCase()} entre las ${k%24}:00 y las ${k%24}:59, con ${f0.format(mz)}.`;
+ leyenda('hl',N&&mz>=6?[1,2,3,4,5,6].map(q=>{const a=Z.filter(n=>nivel(n)===q);return a.length?[`var(--q${q})`,Math.min(...a)===Math.max(...a)?f0.format(a[0]):f0.format(Math.min(...a))+' a '+f0.format(Math.max(...a))]:null}).filter(Boolean):[]);
+ tabla('th',['Hora',...DIAS],[...Array(24).keys()].map(u=>[u+':00',...DIAS.map((_,i)=>f0.format(Z[i*24+u]))]));
+}
+$('fp').onchange=e=>{E.p=e.target.value;pintar()};$('fc').onchange=e=>{E.c=+e.target.value;pintar()};$('fm').onchange=e=>{E.m=e.target.value;pintar()};
+$('v1').onclick=()=>{E.v='tasa';pintar()};$('v2').onclick=()=>{E.v='foco';pintar()};$('limpiar').onclick=()=>{Object.assign(E,{p:PER[0],c:0,m:'t',v:'tasa'});pintar()};
+pintar();
+</script>
+</body>
+</html>

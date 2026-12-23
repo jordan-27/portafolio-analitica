@@ -4,7 +4,7 @@ Análisis de 40.511 hurtos con coordenadas en las 16 comunas urbanas de Medellí
 
 **Autor:** Jordan Castiblanco, Universidad Nacional de Colombia. Proyecto del curso Análisis Geoespacial, 2026-2.
 
-[Artículo (PDF)](articulo/Patrones_espacio_temporales_del_hurto_de_motocicletas.pdf) · [Presentación (PDF)](presentacion/presentacion_final.pdf) · [Notebooks](notebooks/)
+[Tablero interactivo](https://jordan-27.github.io/portafolio-analitica/seguridad/) · [Artículo (PDF)](articulo/Patrones_espacio_temporales_del_hurto_de_motocicletas.pdf) · [Presentación (PDF)](presentacion/presentacion_final.pdf) · [Notebooks](notebooks/)
 
 ## Preguntas
 
@@ -74,6 +74,10 @@ El archivo original incluye edad, sexo, estado civil y ocupación de las víctim
 3. Ejecuta los notebooks en orden, desde la carpeta `notebooks/`.
 
 Los demás notebooks funcionan sin esa descarga, porque las tablas intermedias están en `salidas/`.
+
+### Tablero
+
+`python tablero/generar_datos.py` crea `docs/seguridad/datos.js` a partir de `salidas/` y `datos_originales/`. El archivo contiene conteos agregados y límites de barrios simplificados a 12 m; no incluye la ubicación de los hurtos. Para verlo en tu equipo, abre `docs/seguridad/index.html`.
 
 ## Limitaciones
 

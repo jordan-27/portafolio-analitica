@@ -8,7 +8,7 @@ Análisis de datos, modelos estadísticos y visualización aplicados a problemas
 
 | Área | Contenido | Tipo | Estado |
 |---|---|---|---|
-| [Seguridad](seguridad/) | Hurto de motocicletas en Medellín, 2014-2022 | Proyecto propio | Análisis publicado; tablero en preparación |
+| [Seguridad](seguridad/) | Hurto de motocicletas en Medellín, 2014-2022 | Proyecto propio | [Tablero](https://jordan-27.github.io/portafolio-analitica/seguridad/) y análisis publicados |
 | [Salud](salud/) | Por definir | Proyecto propio | En preparación |
 | [Finanzas](finanzas/) | Riesgo actuarial y cobranza de cartera | Proyecto propio | En preparación |
 | [Procesos electorales](procesos-electorales/) | Análisis de datos electorales | Experiencia laboral | En preparación |
@@ -23,7 +23,7 @@ Análisis de datos, modelos estadísticos y visualización aplicados a problemas
 - **Escala:** el patrón es claro por barrio y desaparece al agregar por comuna.
 - **Cambio:** el foco se desplaza del centro hacia la ladera nororiental.
 
-[Ver el proyecto completo](seguridad/hurto-motos-medellin/)
+[Explorar el tablero](https://jordan-27.github.io/portafolio-analitica/seguridad/) · [Ver el proyecto completo](seguridad/hurto-motos-medellin/)
 
 ## Cómo se presenta cada proyecto
 
