@@ -1,10 +1,7 @@
 # Finanzas
 
-**Estado:** en preparación. Todavía no hay análisis publicados.
+| Proyecto | Pregunta | Métodos |
+|---|---|---|
+| [Cobranza de cartera](cobranza-cartera/) | ¿A quién contactar primero? | Regresión logística, boosting, pérdida esperada y comparación de estrategias |
 
-Temas previstos, como proyectos propios:
-
-- **Riesgo actuarial:** estimación de frecuencia, severidad o reservas.
-- **Cobranza de cartera:** probabilidad de mora, pérdida esperada y priorización de la gestión de cobro.
-
-Si se usan datos simulados, se indicará de forma expresa junto con el método de simulación.
+[Tablero interactivo](https://jordan-27.github.io/portafolio-analitica/finanzas/): riesgo de impago, pérdida esperada y resultado según la capacidad de contacto.

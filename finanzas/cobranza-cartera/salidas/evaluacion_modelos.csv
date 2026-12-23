@@ -1,0 +1,6 @@
+modelo,auc,precision_media,brier
+Logística,0.77006,0.52812,0.13789
+Boosting,0.78394,0.5605,0.1335
+Modelo (promedio),0.78193,0.54999,0.1346
+Con datos personales,0.78318,0.5513,0.13437
+Solo atraso actual,0.69584,0.46338,0.14179

@@ -10,10 +10,10 @@ Análisis de datos, modelos estadísticos y visualización aplicados a problemas
 
 Se abre en el navegador, sin instalar nada ni crear una cuenta.
 
-| [Seguridad: hurto de motos en Medellín](https://jordan-27.github.io/portafolio-analitica/seguridad/) | [Salud: dengue en Colombia](https://jordan-27.github.io/portafolio-analitica/salud/) |
-|:---:|:---:|
-| [<img src="seguridad/hurto-motos-medellin/figura/13_fig_lisa_periodos.jpg" alt="Abrir el tablero de hurto de motos" width="400">](https://jordan-27.github.io/portafolio-analitica/seguridad/) | [<img src="salud/dengue-colombia/figura/mapa_2024.png" alt="Abrir el tablero de dengue" width="260">](https://jordan-27.github.io/portafolio-analitica/salud/) |
-| **[Abrir tablero](https://jordan-27.github.io/portafolio-analitica/seguridad/)** | **[Abrir tablero](https://jordan-27.github.io/portafolio-analitica/salud/)** |
+| [Seguridad: hurto de motos en Medellín](https://jordan-27.github.io/portafolio-analitica/seguridad/) | [Salud: dengue en Colombia](https://jordan-27.github.io/portafolio-analitica/salud/) | [Finanzas: cobranza de cartera](https://jordan-27.github.io/portafolio-analitica/finanzas/) |
+|:---:|:---:|:---:|
+| [<img src="seguridad/hurto-motos-medellin/figura/13_fig_lisa_periodos.jpg" alt="Abrir el tablero de hurto de motos" width="300">](https://jordan-27.github.io/portafolio-analitica/seguridad/) | [<img src="salud/dengue-colombia/figura/mapa_2024.png" alt="Abrir el tablero de dengue" width="180">](https://jordan-27.github.io/portafolio-analitica/salud/) | [<img src="finanzas/cobranza-cartera/figura/estrategias.png" alt="Abrir el tablero de cobranza de cartera" width="300">](https://jordan-27.github.io/portafolio-analitica/finanzas/) |
+| **[Abrir tablero](https://jordan-27.github.io/portafolio-analitica/seguridad/)** | **[Abrir tablero](https://jordan-27.github.io/portafolio-analitica/salud/)** | **[Abrir tablero](https://jordan-27.github.io/portafolio-analitica/finanzas/)** |
 
 ## Áreas
 
@@ -21,7 +21,7 @@ Se abre en el navegador, sin instalar nada ni crear una cuenta.
 |---|---|---|---|
 | [Seguridad](seguridad/) | Hurto de motocicletas en Medellín, 2014-2022 | Proyecto propio | [Tablero](https://jordan-27.github.io/portafolio-analitica/seguridad/) y análisis publicados |
 | [Salud](salud/) | Dengue en Colombia, 2007-2024 | Proyecto propio | [Tablero](https://jordan-27.github.io/portafolio-analitica/salud/) y análisis publicados |
-| [Finanzas](finanzas/) | Riesgo actuarial y cobranza de cartera | Proyecto propio | En preparación |
+| [Finanzas](finanzas/) | Cobranza de cartera y riesgo de impago | Proyecto propio | [Tablero](https://jordan-27.github.io/portafolio-analitica/finanzas/) y análisis publicados |
 | [Procesos electorales](procesos-electorales/) | Análisis de datos electorales | Experiencia laboral | En preparación |
 
 ## Proyecto destacado: ¿dónde se roban las motos en Medellín?

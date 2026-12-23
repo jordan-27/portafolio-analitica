@@ -1,0 +1,13 @@
+variable,caida_auc
+Atraso máximo en 6 meses,0.03897
+Atraso actual,0.03539
+Pago promedio (log),0.01432
+Uso del cupo,0.01215
+Saldo (log),0.01096
+Cupo (log),0.00598
+Meses con atraso,0.00449
+Meses sin pago,0.00157
+Cambio del uso en 6 meses,0.0013
+Último pago (log),0.00124
+Atraso hace 1 mes,0.00042
+Sin consumo o pago total,0.00014

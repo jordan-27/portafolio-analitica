@@ -1,0 +1,25 @@
+capacidad,estrategia,saldo_cubierto,clientes_cubiertos,ventaja_perdida_esperada,ic95_inf,ic95_sup
+0.05,Pérdida esperada,0.42724,0.12624,0.0,0.0,0.0
+0.05,Regla simple: tasa por atraso x saldo,0.42145,0.12308,0.00579,-0.00784,0.01645
+0.05,Probabilidad de impago,0.17334,0.16878,0.2539,0.23324,0.27341
+0.05,"Atraso actual, luego saldo",0.34657,0.15973,0.08067,0.06285,0.09982
+0.05,Mayor saldo,0.28792,0.04585,0.13932,0.11583,0.15976
+0.05,Al azar,0.05,0.05,,,
+0.1,Pérdida esperada,0.59248,0.21554,0.0,0.0,0.0
+0.1,Regla simple: tasa por atraso x saldo,0.57745,0.19925,0.01504,0.00443,0.02568
+0.1,Probabilidad de impago,0.34817,0.31629,0.24431,0.22439,0.27028
+0.1,"Atraso actual, luego saldo",0.42671,0.31916,0.16577,0.14489,0.19061
+0.1,Mayor saldo,0.44046,0.08959,0.15202,0.1332,0.17236
+0.1,Al azar,0.1,0.1,,,
+0.2,Pérdida esperada,0.77088,0.34495,0.0,0.0,0.0
+0.2,Regla simple: tasa por atraso x saldo,0.74826,0.30905,0.02262,0.01519,0.03277
+0.2,Probabilidad de impago,0.54014,0.51373,0.23074,0.21093,0.25466
+0.2,"Atraso actual, luego saldo",0.54591,0.4816,0.22497,0.20475,0.24986
+0.2,Mayor saldo,0.63957,0.17843,0.13131,0.11808,0.14326
+0.2,Al azar,0.2,0.2,,,
+0.3,Pérdida esperada,0.86688,0.44706,0.0,0.0,0.0
+0.3,Regla simple: tasa por atraso x saldo,0.84118,0.3991,0.0257,0.02015,0.03131
+0.3,Probabilidad de impago,0.5981,0.62986,0.26878,0.24832,0.29193
+0.3,"Atraso actual, luego saldo",0.75411,0.55611,0.11277,0.10159,0.1249
+0.3,Mayor saldo,0.77124,0.273,0.09564,0.08759,0.10368
+0.3,Al azar,0.3,0.3,,,

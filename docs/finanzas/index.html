@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cobranza de cartera | Portafolio analítica</title>
+<meta name="description" content="Tablero de cobranza: riesgo de impago, pérdida esperada y a quién contactar primero según la capacidad del equipo.">
+<link rel="stylesheet" href="../estilo.css">
+<link rel="stylesheet" href="../tablero.css">
+<style>
+input[type=range]{width:min(260px,70vw);height:44px;accent-color:var(--s1);margin:0}
+.lo{fill:none;stroke:var(--s1);stroke-width:2}.lb{fill:none;stroke:var(--tinta);stroke-width:2}.la{fill:none;stroke:var(--tinta2);stroke-width:1.5;stroke-dasharray:6 4}
+.ley i.l{height:3px;width:18px}
+:root{--t1:#191919;--t2:#191919;--t3:#191919;--t4:#191919;--t5:#fff;--t6:#fff}
+@media (prefers-color-scheme:dark){:root{--t1:#fff;--t2:#fff;--t3:#fff;--t4:#191919;--t5:#191919;--t6:#191919}}
+#frase{font-size:1.1rem;max-width:70ch}
+</style>
+</head>
+<body>
+<header>
+<a href="../">Portafolio analítica</a>
+<h1>Cobranza de cartera: ¿a quién contactar primero?</h1>
+<p>Un equipo de cobranza no puede llamar a todos. Este análisis ordena los clientes según la pérdida esperada. <span class="suave">Usa datos públicos y anónimos de tarjetas de crédito de Taiwán, 2005: demuestra el método, no describe el mercado colombiano.</span></p>
+</header>
+<main>
+<div class="filtros">
+<label>Atraso actual<select id="fa"><option value="">Todos</option><option value="0">Sin atraso</option><option value="1">1 mes</option><option value="2">2 meses</option><option value="3">3 meses o más</option></select></label>
+<label>Cupo de la tarjeta<select id="fc"><option value="">Todos</option><option value="0">Hasta NT$ 50.000</option><option value="1">50.001 a 150.000</option><option value="2">150.001 a 300.000</option><option value="3">Más de 300.000</option></select></label>
+<label><span>Clientes que puedes contactar: <b id="cv"></b></span><input id="cap" type="range" min="1" max="100" value="20"></label>
+<label>Pérdida si no paga (supuesto)<select id="lgd"><option value="0.25">25 %</option><option value="0.45" selected>45 %</option><option value="0.75">75 %</option><option value="1">100 %</option></select></label>
+<button id="limpiar" type="button">Limpiar filtros</button>
+</div>
+<div class="kpis" aria-live="polite">
+<div class="tarjeta"><div class="suave">Clientes</div><div class="v" id="k1"></div></div>
+<div class="tarjeta"><div class="suave">No pagaron el mes siguiente</div><div class="v" id="k2"></div></div>
+<div class="tarjeta"><div class="suave">Saldo total, millones de NT$</div><div class="v" id="k3"></div></div>
+<div class="tarjeta"><div class="suave">Pérdida esperada, millones de NT$</div><div class="v" id="k4"></div></div>
+</div>
+<div class="rejilla">
+<section class="tarjeta ancho"><h2>Resultado con tu capacidad de contacto</h2><p id="frase" aria-live="polite"></p></section>
+<section class="tarjeta"><h2>Saldo impago cubierto según a quién contactas primero</h2><p class="nota" id="en"></p><svg id="est" role="img" aria-label="Saldo impago cubierto por estrategia"></svg>
+<details><summary>Ver tabla</summary><div class="desl" id="te"></div></details></section>
+<section class="tarjeta"><h2>Qué cambia al ampliar el equipo</h2><p class="nota">Porcentaje del saldo impago que queda dentro de los clientes contactados.</p><div class="ley" id="lc"></div><svg id="cur" role="img" aria-label="Saldo impago cubierto según el porcentaje de clientes contactados"></svg>
+<details><summary>Ver tabla</summary><div class="desl" id="tc"></div></details></section>
+<section class="tarjeta"><h2>Impago previsto y observado</h2><p class="nota">Clientes de cada selección divididos en 10 grupos, de menor a mayor riesgo previsto.</p><div class="ley" id="lk"></div><svg id="cal" role="img" aria-label="Impago previsto y observado por grupo de riesgo"></svg>
+<details><summary>Ver tabla</summary><div class="desl" id="tk"></div></details></section>
+<section class="tarjeta"><h2>Impago por atraso y cupo</h2><p class="nota">Porcentaje que no pagó el mes siguiente. Muestra todos los clientes; el recuadro marca tu selección.</p><svg id="cal2" role="img" aria-label="Impago por atraso y cupo"></svg></section>
+<section class="tarjeta ancho"><h2>¿Qué tan bueno es el modelo?</h2><p class="nota">AUC: 0,5 equivale a adivinar y 1 es perfecto. Brier: error de la probabilidad, menor es mejor. Cada cliente se evaluó con un modelo que no lo había visto.</p><div class="desl" id="tm"></div>
+<p id="cm"></p></section>
+<section class="tarjeta ancho"><h2>¿Trata distinto a algunos grupos?</h2><p class="nota">Contactando al 20 % con mayor pérdida esperada. Sexo y edad no entran al modelo.</p><div class="desl" id="tg"></div>
+<p>Las diferencias de contacto entre grupos son de 3 puntos o menos. Antes de usar un modelo así con clientes reales habría que repetir esta revisión con datos propios y con el área jurídica.</p></section>
+</div>
+<div class="textos">
+<section class="tarjeta"><h2>Hallazgos</h2><ul>
+<li>Contactando al 20 % de los clientes con mayor pérdida esperada se cubre el 77 % del saldo que no se pagó. Priorizando solo por saldo se cubre el 64 %.</li>
+<li>Una regla simple, que multiplica la tasa de impago por atraso y el saldo, ya llega al 75 %. El modelo suma 2,3 puntos (intervalo del 95 %: 1,5 a 3,3).</li>
+<li>Lo decisivo es combinar riesgo y saldo. Usar solo la probabilidad de impago cubre el 54 %.</li>
+<li>Con 2 meses de atraso, no paga el mes siguiente el 69 % de los clientes. Sin atraso, el 14 %.</li>
+</ul><p><a href="https://github.com/jordan-27/portafolio-analitica/tree/main/finanzas/cobranza-cartera">Método, datos y código</a></p></section>
+<section class="tarjeta"><h2>Cómo leer estos datos</h2><ul>
+<li>Pérdida esperada = probabilidad de impago × saldo × pérdida si no paga. El último factor es un supuesto: la base no dice cuánto se recuperó.</li>
+<li>"Saldo cubierto" es el saldo de los clientes contactados que no pagaron. No es dinero recuperado: medir eso exige un experimento.</li>
+<li>Impago significa no pagar un mes. No equivale a una pérdida definitiva.</li>
+<li>Hay una sola fecha de corte, así que no se pudo probar el modelo en meses posteriores.</li>
+</ul><p class="nota">Fuente: Yeh, I.-C. (2009). <a href="https://doi.org/10.24432/C55S3H">Default of Credit Card Clients</a>. UCI Machine Learning Repository. CC BY 4.0. NT$: nuevo dólar taiwanés. Elaboración propia.</p></section>
+</div>
+</main>
+<footer>Jordan Castiblanco · <a href="https://github.com/jordan-27">github.com/jordan-27</a></footer>
+<div id="tip" hidden></div>
+<script src="datos.js"></script>
+<script src="../tablero.js"></script>
+<script>
+const D=window.DATOS,N=D.p.length,INI={a:'',c:'',k:20,l:.45},E={...INI},Yv=[...D.y].map(Number),Av=[...D.a].map(Number),Cv=[...D.c].map(Number);
+const pc=v=>f0.format(100*v)+' %',pc1=v=>f1.format(100*v)+' %',mill=v=>f1.format(v/1e6);
+const ES=[['Pérdida esperada (modelo)',i=>D.p[i]*D.e[i]],['Regla simple: atraso × saldo',i=>D.t[i]*D.e[i]],['Mayor saldo',i=>D.e[i]],['Mayor atraso, luego saldo',i=>Av[i]*1e8+D.e[i]],['Probabilidad de impago',i=>D.p[i]]];
+const ATR=['Sin atraso','1 mes','2 meses','3 o más'],CUP=['Hasta 50.000','50.001 a 150.000','150.001 a 300.000','Más de 300.000'];
+let cache={};
+// Curva de cobertura en pasos de 1 %: saldo impago y clientes con impago dentro de los contactados
+function curvas(){const id=E.a+'|'+E.c;if(cache[id])return cache[id];const I=[];for(let i=0;i<N;i++)if((E.a===''||Av[i]===+E.a)&&(E.c===''||Cv[i]===+E.c))I.push(i);
+ const T=suma(I.map(i=>Yv[i]*D.e[i])),n=I.length;const cu=ES.map(([,f])=>{const v=new Map(I.map(i=>[i,f(i)])),o=[...I].sort((x,y)=>v.get(y)-v.get(x)),r=[0];let s=0,j=0;for(let k=1;k<=100;k++){const h=Math.floor(k*n/100);while(j<h){const i=o[j++];s+=Yv[i]*D.e[i]}r.push(T?s/T:0)}return r});
+ const o=[...I].sort((x,y)=>D.p[x]-D.p[y]),cal=[];for(let g=0;g<10;g++){const z=o.slice(Math.floor(g*n/10),Math.floor((g+1)*n/10));cal.push([z.length,z.length?suma(z.map(i=>D.p[i]))/z.length/1e4:0,z.length?suma(z.map(i=>Yv[i]))/z.length:0])}
+ return cache[id]={n,T,cu,cal,imp:suma(I.map(i=>Yv[i]))/n,sal:suma(I.map(i=>D.e[i])),pe:suma(I.map(i=>D.p[i]/1e4*D.e[i]))}}
+const celdas=ATR.map((_,a)=>CUP.map((_,c)=>{let n=0,y=0;for(let i=0;i<N;i++)if(Av[i]===a&&Cv[i]===c){n++;y+=Yv[i]}return[n,y/n]}));
+function ejes(sv,VW,VH,x0,max,paso){const y0=VH-28,Y=v=>y0-v/max*(y0-14);for(let g=0;g<=max+1e-9;g+=paso)sv.append(nodo('line',{x1:x0,x2:VW-6,y1:Y(g),y2:Y(g),stroke:g?'var(--linea)':'var(--eje)'}),nodo('text',{x:x0-6,y:Y(g)+4,'text-anchor':'end'},pc(g)));return Y}
+function pintar(){tip.hidden=true;const R=curvas(),k=E.k,an=angosto.matches,VW=an?330:520;$('fa').value=E.a;$('fc').value=E.c;$('cap').value=k;$('lgd').value=E.l;$('cv').textContent=k+' %';
+ $('k1').textContent=f0.format(R.n);$('k2').textContent=pc1(R.imp);$('k3').textContent=mill(R.sal);$('k4').textContent=mill(R.pe*E.l);
+ const nc=Math.floor(k*R.n/100),v=R.cu.map(c=>c[k]);
+ $('frase').textContent=`Contactando a ${f0.format(nc)} clientes (${k} %) con mayor pérdida esperada, cubres el ${pc(v[0])} del saldo que no se pagó. Con la regla simple cubrirías el ${pc(v[1])}, y eligiendo al azar, cerca del ${k} %.`;
+ $('en').textContent=`Contactando al ${k} % de los clientes.`;
+ // Estrategias
+ let sv=$('est');sv.replaceChildren();const nx=an?0:190,al=an?46:34;const L=[...ES.map((e,i)=>[e[0],v[i],i===0]),['Al azar (esperado)',k/100,false]];sv.setAttribute('viewBox',`0 0 ${VW} ${L.length*al+4}`);
+ L.forEach(([n,x,m],i)=>{const y=i*al+(an?20:4),w=Math.max(4,x*(VW-nx-62)),g=nodo('g',{class:'m'});g.append(nodo('rect',{x:0,y:i*al,width:VW,height:al,fill:'transparent',stroke:'none'}),an?nodo('text',{x:0,y:y-5,class:'f'},n):nodo('text',{x:nx-8,y:y+15,'text-anchor':'end',class:'f'},n),nodo('path',{d:`M${nx} ${y}h${w-4}q4 0 4 4v12q0 4 -4 4h${4-w}Z`,fill:'var(--s1)',opacity:m?1:.45}),nodo('text',{x:nx+w+6,y:y+15,class:'f'},pc(x)));info(g,()=>[n,'Cubre el '+pc1(x)+' del saldo impago','NT$ '+mill(x*R.T)+' millones'],true);sv.append(g)});
+ tabla('te',['A quién contactar primero','Saldo impago cubierto','Millones de NT$'],L.map(([n,x])=>[n,pc1(x),mill(x*R.T)]));
+ // Curvas
+ sv=$('cur');sv.replaceChildren();const VH=260,x0=48,X=j=>x0+j*(VW-6-x0)/100;sv.setAttribute('viewBox',`0 0 ${VW} ${VH}`);const Y=ejes(sv,VW,VH,x0,1,.25);[0,25,50,75,100].forEach(j=>sv.append(nodo('text',{x:X(j),y:VH-8,'text-anchor':j===100?'end':j?'middle':'start'},j+' %')));
+ const linea=(a,c)=>sv.append(nodo('path',{class:c,d:'M'+a.map((z,j)=>X(j)+' '+Y(z)).join('L')}));linea([...Array(101).keys()].map(j=>j/100),'la');linea(R.cu[1],'lb');linea(R.cu[0],'lo');
+ const gu=nodo('line',{x1:X(k),x2:X(k),y1:14,y2:VH-28,stroke:'var(--tinta2)'}),pt=nodo('circle',{cx:X(k),cy:Y(v[0]),r:5,fill:'var(--s1)',stroke:'var(--sup)','stroke-width':2}),z=nodo('rect',{x:x0,y:0,width:VW-6-x0,height:VH,fill:'transparent'});sv.append(gu,pt,z);
+ const pos=e=>{const r=sv.getBoundingClientRect();return Math.max(1,Math.min(100,Math.round(((e.clientX-r.left)/r.width*VW-x0)/(VW-6-x0)*100)))};z.addEventListener('pointermove',e=>{const j=pos(e);gu.setAttribute('x1',X(j));gu.setAttribute('x2',X(j));pt.setAttribute('cx',X(j));pt.setAttribute('cy',Y(R.cu[0][j]));mostrar(e.clientX,e.clientY,['Contactando al '+j+' %','Pérdida esperada: '+pc1(R.cu[0][j]),'Regla simple: '+pc1(R.cu[1][j]),'Al azar: '+j+' %'])});
+ z.addEventListener('pointerleave',()=>{tip.hidden=true;gu.setAttribute('x1',X(k));gu.setAttribute('x2',X(k));pt.setAttribute('cx',X(k));pt.setAttribute('cy',Y(v[0]))});z.addEventListener('click',e=>{E.k=pos(e);pintar()});
+ tabla('tc',['Contactados','Pérdida esperada','Regla simple','Mayor saldo'],[5,10,15,20,25,30,40,50,75].map(j=>[j+' %',...[0,1,2].map(s=>pc1(R.cu[s][j]))]));
+ // Calibración
+ sv=$('cal');sv.replaceChildren();sv.setAttribute('viewBox',`0 0 ${VW} ${VH}`);const mx=Math.max(.05,...R.cal.flatMap(c=>[c[1],c[2]])),es=escala(mx),Yc=ejes(sv,VW,VH,x0,es.max,es.paso),pa=(VW-6-x0)/10,bw=Math.min(24,pa*.6);
+ R.cal.forEach(([n,p,o],i)=>{const cx=x0+(i+.5)*pa,x=cx-bw/2,y=Yc(o),b=VH-28,q=Math.min(4,b-y),g=nodo('g',{class:'m'});g.append(nodo('rect',{x:x0+i*pa,y:0,width:pa,height:VH-28,fill:'transparent',stroke:'none'}),nodo('path',{d:`M${x} ${b}V${y+q}q0 ${-q} ${q} ${-q}h${bw-2*q}q${q} 0 ${q} ${q}V${b}Z`,fill:'var(--s1)'}),nodo('line',{x1:cx-bw/2-3,x2:cx+bw/2+3,y1:Yc(p),y2:Yc(p),stroke:'var(--tinta)','stroke-width':3}));info(g,()=>['Grupo '+(i+1)+' de 10','Observado: '+pc1(o),'Previsto: '+pc1(p),f0.format(n)+' clientes'],true);sv.append(g,nodo('text',{x:cx,y:VH-8,'text-anchor':'middle'},i+1))});
+ tabla('tk',['Grupo','Clientes','Previsto','Observado'],R.cal.map(([n,p,o],i)=>[i+1,f0.format(n),pc1(p),pc1(o)]));
+ // Atraso por cupo
+ sv=$('cal2');sv.replaceChildren();const lx=an?66:92,cw=(VW-lx)/4,ch=46;sv.setAttribute('viewBox',`0 0 ${VW} ${ch*4+44}`);
+ CUP.forEach((c,j)=>{const w=an?c.replace(/\.00[01]/g,'k').replace('Más de ','> '):c.replace(/\.000/g,' mil').replace(/(\d+)\.001 a/,'$1 a');sv.append(nodo('text',{x:lx+(j+.5)*cw,y:14,'text-anchor':'middle'},w))});
+ celdas.forEach((f,a)=>{sv.append(nodo('text',{x:lx-8,y:24+a*ch+ch/2+4,'text-anchor':'end',class:'f'},ATR[a]));f.forEach(([n,p],c)=>{const q=[.15,.25,.35,.5,.65].filter(t=>p>=t).length+1,on=(E.a!==''||E.c!=='')&&(E.a===''||+E.a===a)&&(E.c===''||+E.c===c),g=nodo('g',{style:'cursor:pointer'});g.append(nodo('rect',{x:lx+c*cw+1,y:24+a*ch+1,width:cw-2,height:ch-2,rx:3,fill:`var(--q${q})`,stroke:on?'var(--tinta)':'none','stroke-width':3}),nodo('text',{x:lx+(c+.5)*cw,y:24+a*ch+ch/2+5,'text-anchor':'middle',style:`fill:var(--t${q});font-size:14px`},pc(p)));info(g,()=>[ATR[a]+(a?' de atraso':''),'Cupo: '+CUP[c],'Impago: '+pc1(p),f0.format(n)+' clientes'],true);g.addEventListener('click',()=>{const y=E.a===String(a)&&E.c===String(c);E.a=y?'':String(a);E.c=y?'':String(c);pintar()});sv.append(g)})});
+ sv.append(nodo('text',{x:lx,y:ch*4+40},'Cupo en NT$'))}
+const leyL=(id,l)=>{leyenda(id,l);[...$(id).children].forEach((s,i)=>{if(l[i][2])s.firstChild.className='l'})};
+leyL('lc',[['var(--s1)','Pérdida esperada',1],['var(--tinta)','Regla simple',1],['var(--tinta2)','Al azar',1]]);leyL('lk',[['var(--s1)','Observado'],['var(--tinta)','Previsto',1]]);
+const f3=new Intl.NumberFormat('es-CO',{minimumFractionDigits:3,maximumFractionDigits:3}),ev=n=>D.ev.find(e=>e[0]===n);
+tabla('tm',['Modelo','AUC','Brier'],[['Modelo (promedio)','Modelo usado (promedio de dos)'],['Boosting','Solo árboles (boosting)'],['Logística','Solo regresión logística'],['Con datos personales','Modelo más sexo, edad, estado civil y educación'],['Solo atraso actual','Solo atraso actual']].map(([a,n])=>[n,f3.format(ev(a)[1]),f3.format(ev(a)[3])]));
+$('cm').textContent=`Excluir los datos personales casi no tiene costo: al añadirlos, el AUC pasa de ${f3.format(ev('Modelo (promedio)')[1])} a ${f3.format(ev('Con datos personales')[1])}.`;
+tabla('tg',['Grupo','Clientes','Impago observado','Impago previsto','Contactados'],D.gr.map(g=>[g[0],f0.format(g[1]),pc1(g[2]),pc1(g[3]),pc1(g[4])]));
+$('fa').onchange=e=>{E.a=e.target.value;pintar()};$('fc').onchange=e=>{E.c=e.target.value;pintar()};$('lgd').onchange=e=>{E.l=+e.target.value;pintar()};$('cap').oninput=e=>{E.k=+e.target.value;pintar()};
+$('limpiar').onclick=()=>{Object.assign(E,INI);pintar()};angosto.addEventListener('change',pintar);pintar();
+</script>
+</body>
+</html>
