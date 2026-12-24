@@ -2,7 +2,7 @@
 
 Análisis de datos, modelos estadísticos y visualización aplicados a problemas de seguridad, salud, finanzas y procesos electorales.
 
-**Jordan Castiblanco** · [github.com/jordan-27](https://github.com/jordan-27)
+**Jordan Castiblanco** · [LinkedIn](https://www.linkedin.com/in/jocastiblanco/) · [Servicios y contacto](https://jordan-27.github.io/portafolio-analitica/#contacto)
 
 ## Ver los tableros
 
